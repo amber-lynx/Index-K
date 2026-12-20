@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>You | K. Kuratani</title>
+  <title>You | 倉谷 琴葉 - Portfolio & Works</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,21 +11,100 @@
     <header>
       <a href="index.html" class="logo">You</a>
       <nav>
+        <a href="#services">Services</a>
         <a href="front/index.html">Works</a>
+        <a href="#news">News</a>
         <a href="front/index.html#commission">Commission</a>
       </nav>
     </header>
 
-    <section class="card">
+    <section class="card hero">
       <p class="status-badge">
         <a href="back/index.html" class="secret-dot" title="">●</a> ご依頼受付中（残り1枠）
       </p>
       <h1>倉谷 琴葉 / K. Kuratani</h1>
-      <p>Webサイト・映像・グラフィックの個人制作を行っています。現在、新規案件を1件のみお受けしています。</p>
+      <p class="hero-sub">
+        Webサイト・映像・グラフィックの個人制作を行っています。<br>
+        配信者・クリエイター向けの特設ページや世界観づくりが得意です。
+      </p>
+      <div class="hero-actions">
+        <a href="front/index.html" class="btn btn-primary">制作実績を見る</a>
+        <a href="front/index.html#commission" class="btn btn-outline">ご依頼について</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>サイト内検索</h2>
+    <section class="card" id="services">
+      <h2 class="section-title">Services（対応できること）</h2>
+      <div class="grid-3">
+        <div class="mini-box">
+          <h3>Web Design</h3>
+          <p>個人ポートフォリオ、活動者サイト、イベント特設ページの企画・実装。</p>
+        </div>
+        <div class="mini-box">
+          <h3>Video / Motion</h3>
+          <p>MVリリックデザイン、告知ティザー、配信用オーバーレイ演出。</p>
+        </div>
+        <div class="mini-box">
+          <h3>Graphic</h3>
+          <p>ロゴタイプ、サムネイル、キービジュアルのタイポグラフィ制作。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="works">
+      <h2 class="section-title">Works（ピックアップ実績）</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <div class="work-thumb">CASE-01</div>
+          <span class="tag">Web Design</span>
+          <h3>個人VTuber 公式サイト制作</h3>
+          <p>2026/02 公開。プロフィール・スケジュール・グッズ案内をまとめた個人ポータル。</p>
+        </div>
+        <div class="mini-box">
+          <div class="work-thumb">CASE-02</div>
+          <span class="tag">Video / Motion</span>
+          <h3>短編MV リリックデザイン</h3>
+          <p>2026/05 公開。楽曲の空気感に合わせたタイポグラフィ演出を担当。</p>
+        </div>
+        <div class="mini-box">
+          <div class="work-thumb">CASE-03</div>
+          <span class="tag">Web Design</span>
+          <h3>イベント特設ページ</h3>
+          <p>2026/08 公開。参加者向けタイムテーブルおよび告知サイトの制作。</p>
+        </div>
+        <div class="mini-box">
+          <div class="work-thumb">CASE-04</div>
+          <span class="tag">Private</span>
+          <h3>非公開依頼</h3>
+          <p>2026/11 納品済み。詳細は公開設定になっていません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="news">
+      <h2 class="section-title">News（お知らせ）</h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">2026/11/14</span>
+          <span>ポートフォリオの案件情報を整理しました。新規ご依頼は残り1枠です。</span>
+        </li>
+        <li>
+          <span class="news-date">2026/08/20</span>
+          <span>「CASE-03：イベント特設ページ」を実績に追加しました。</span>
+        </li>
+        <li>
+          <span class="news-date">2026/05/03</span>
+          <span>「CASE-02：短編MV リリックデザイン」が公開されました。</span>
+        </li>
+        <li>
+          <span class="news-date">2026/02/10</span>
+          <span>個人ポートフォリオサイト「You」を開設しました。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="search">
+      <h2 class="section-title">サイト内検索</h2>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="キーワード・案件番号など">
         <button id="searchBtn">検索</button>
@@ -51,6 +130,14 @@
       }
       if (q === "you" || q === "あなた") {
         result.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString()}）</div>`;
+      } else if (q === "case-01") {
+        result.innerHTML = `<div class="note-alert">CASE-01：個人VTuber 公式サイト制作（2026/02）</div>`;
+      } else if (q === "case-02") {
+        result.innerHTML = `<div class="note-alert">CASE-02：短編MV リリックデザイン（2026/05）</div>`;
+      } else if (q === "case-03") {
+        result.innerHTML = `<div class="note-alert">CASE-03：イベント特設ページ（2026/08）</div>`;
+      } else if (q === "case-04") {
+        result.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
       } else {
         result.textContent = `「${input.value}」に一致する公開ページは見つかりませんでした。`;
       }
