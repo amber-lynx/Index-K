@@ -3,31 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Works | K. Kuratani</title>
+  <title>Works | You</title>
+  <link rel="icon" href="../images/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <a href="../index.html" class="logo">You</a>
-      <nav>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="../index.html" class="logo">You</a>
+      </div>
+      <nav class="header-nav">
         <a href="../index.html">Top</a>
-        <a href="#commission">Commission</a>
+        <a href="../profile.html">Profile</a>
+        <a href="index.html">Works</a>
+        <a href="../commission.html">Commission</a>
+        <a href="../contact.html">Contact</a>
       </nav>
     </header>
 
     <section class="card">
-      <h2>制作実績（Works）</h2>
+      <h2 class="section-title">制作実績（Works）</h2>
       <ul>
-        <li><strong>CASE-01</strong>：個人VTuber 公式サイト制作（2026/02）</li>
-        <li><strong>CASE-02</strong>：短編MV リリックデザイン（2026/05）</li>
-        <li><strong>CASE-03</strong>：イベント特設ページ（2026/08）</li>
+        <li><a href="../works/case-01.html" style="color: inherit;"><strong>CASE-01</strong>：個人VTuber 公式サイト制作（2026/02）</a></li>
+        <li><a href="../works/case-02.html" style="color: inherit;"><strong>CASE-02</strong>：短編MV リリックデザイン（2026/05）</a></li>
+        <li><a href="../works/case-03.html" style="color: inherit;"><strong>CASE-03</strong>：イベント特設ページ（2026/08）</a></li>
         <li><strong>CASE-04</strong>：非公開依頼（2026/11・納品済み）</li>
       </ul>
     </section>
 
     <section class="card" id="commission">
-      <h2>ご依頼状況</h2>
+      <h2 class="section-title">ご依頼状況</h2>
       <p>現在、<strong>残り1枠</strong>受付中です。過去の案件番号や合言葉がお分かりの方は、下の検索窓からも確認できます。</p>
       <div class="search-box">
         <input type="text" id="frontSearch" placeholder="キーワードを入力">
@@ -36,7 +45,15 @@
       <div id="frontResult" class="search-result"></div>
     </section>
 
-    <footer>© 2026 You / Kotoha Kuratani</footer>
+    <footer>
+      <div class="footer-links">
+        <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.youtube.com/@K.Kuratani" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+      <a href="../back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
+    </footer>
   </div>
 
   <script>
