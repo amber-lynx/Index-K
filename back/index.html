@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>archive | KOTOHA KURATANI</title>
+  <link rel="icon" href="../images/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="back-mode">
@@ -45,7 +50,7 @@
     function runBackSearch() {
       const q = input.value.trim().toUpperCase();
       if (q === "CASE-04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※相手側の画面に「<strong>観測者</strong>」と入力してください。<br><a href="../ending.html">→ 合流記録を見る</a></div>`;
+        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※相手側の画面に「<strong>観測者</strong>」と入力してください。<br><a href="../ending.html" style="color: var(--accent);">→ 合流記録を見る</a></div>`;
       } else {
         result.textContent = "一致する内部ログがありません。";
       }
