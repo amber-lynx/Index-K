@@ -3,12 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Commission | You</title>
+  <title>Contact | You</title>
   <link rel="icon" href="images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .req-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      background: var(--accent);
+      color: #fff;
+    }
+    .opt-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .checkbox-label input {
+      width: auto;
+      margin: 0;
+    }
+    .contact-notes {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: var(--soft);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+    .contact-notes p {
+      margin: 0 0 6px;
+    }
+    .contact-notes p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -26,69 +79,88 @@
     </header>
 
     <section class="card">
-      <p class="status-badge">
-        <a href="back/index.html" class="secret-dot" title="">●</a> ご依頼受付中（残り1枠）
+      <p class="status-badge" style="margin-bottom: 12px;">
+        <span style="color: #3a9a6b;">●</span> ご依頼受付中（残り1枠）
       </p>
-      <h1 style="margin: 12px 0;">Commission（ご依頼案内）</h1>
-      <p>
-        個人・法人問わず、Webサイト制作や映像演出のご相談を受け付けています。
-        まずは内容が固まっていない段階でもお気軽にご相談ください。
+      <h1 style="margin: 0 0 10px;">Contact（お問い合わせ）</h1>
+      <p style="margin: 0 0 18px; color: var(--muted); font-size: 0.94rem;">
+        ご依頼のご相談・お見積もりなどはこちらからご連絡ください。内容が固まっていない段階でもお気軽にどうぞ。
       </p>
-    </section>
 
-    <section class="card">
-      <h2 class="section-title">料金・納期の目安</h2>
-      <table class="meta-table">
-        <tr>
-          <th>Webサイト（1ページ）</th>
-          <td>15,000円〜 / 納期目安：2〜3週間</td>
-        </tr>
-        <tr>
-          <th>複数ページサイト</th>
-          <td>30,000円〜 / 納期目安：約1ヶ月</td>
-        </tr>
-        <tr>
-          <th>リリック・告知動画</th>
-          <td>10,000円〜 / 納期目安：1〜2週間</td>
-        </tr>
-        <tr>
-          <th>ロゴ・グラフィック</th>
-          <td>8,000円〜 / 納期目安：1〜2週間</td>
-        </tr>
-      </table>
-      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
-        ※内容・ボリュームにより変動します。お見積もりは無料です。
-      </p>
-    </section>
+      <div class="contact-notes">
+        <p>・通常 <strong>2〜3営業日以内</strong> にメールにてご返信します（作業時間帯：主に夜間）。</p>
+        <p>・3営業日を過ぎても返信が届かない場合は、迷惑メールフォルダをご確認のうえ <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer" style="color: inherit;">XのDM</a> までご連絡ください。</p>
+      </div>
 
-    <section class="card">
-      <h2 class="section-title">制作の流れ</h2>
-      <ul class="news-list">
-        <li>
-          <span class="news-date">STEP 01</span>
-          <span>ご相談・ヒアリング（目的・雰囲気・ご希望納期を確認）</span>
-        </li>
-        <li>
-          <span class="news-date">STEP 02</span>
-          <span>お見積もり・構成案のご提示</span>
-        </li>
-        <li>
-          <span class="news-date">STEP 03</span>
-          <span>初稿制作・ご確認（修正は原則2回まで無料）</span>
-        </li>
-        <li>
-          <span class="news-date">STEP 04</span>
-          <span>最終確認・納品</span>
-        </li>
-      </ul>
-    </section>
+      <form id="contactForm" action="https://formspree.io/f/mwlbrpgj" method="POST" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">お名前（活動名可）<span class="req-badge">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="例：倉谷 琴葉" required>
+          </div>
+          <div class="form-group">
+            <label for="sns">X / 活動アカウント<span class="opt-badge">任意</span></label>
+            <input type="text" id="sns" name="sns" placeholder="例：@K_Kuratani0210">
+          </div>
+        </div>
 
-    <section class="card">
-      <h2 class="section-title">よくある質問（FAQ）</h2>
-      <p><strong>Q. 実績公開が難しい案件でも依頼できますか？</strong><br>
-      A. 可能です。ご相談時にお伝えいただければ、非公開案件として取り扱います。</p>
-      <p style="margin-bottom: 0;"><strong>Q. 急ぎの案件は対応できますか？</strong><br>
-      A. スケジュール状況によってはお受けできる場合があります。まずはご希望日をご連絡ください。</p>
+        <div class="form-group">
+          <label for="email">メールアドレス<span class="req-badge">必須</span></label>
+          <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">ご用件<span class="req-badge">必須</span></label>
+          <select id="category" name="category" required>
+            <option value="web">Webサイト制作のご相談</option>
+            <option value="video">映像・モーションのご相談</option>
+            <option value="graphic">グラフィック・ロゴのご相談</option>
+            <option value="other">その他のお問い合わせ</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="budget">ご予算の目安<span class="opt-badge">任意</span></label>
+            <select id="budget" name="budget">
+              <option value="未定・相談したい">未定・相談して決めたい</option>
+              <option value="〜15,000円">〜15,000円</option>
+              <option value="15,000円〜30,000円">15,000円〜30,000円</option>
+              <option value="30,000円〜50,000円">30,000円〜50,000円</option>
+              <option value="50,000円以上">50,000円以上</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="deadline">ご希望納期<span class="opt-badge">任意</span></label>
+            <input type="text" id="deadline" name="deadline" placeholder="例：2027年1月末ごろ">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="publish">実績公開の可否<span class="opt-badge">任意</span></label>
+          <select id="publish" name="publish">
+            <option value="公開可">公開可（納品後、ポートフォリオ掲載OK）</option>
+            <option value="非公開希望">非公開希望（公開不可）</option>
+            <option value="相談したい">相談して決めたい</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">ご相談内容<span class="req-badge">必須</span></label>
+          <textarea id="message" name="message" placeholder="制作の目的、雰囲気のイメージ、参考URLなどがあればご記入ください。" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agree" required>
+            <span><a href="privacy.html" style="color: inherit;">プライバシーポリシー</a> を確認し、同意しました</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="cursor: pointer;">この内容で送信する</button>
+      </form>
+
+      <div id="contactResult" class="search-result" style="margin-top: 16px;"></div>
     </section>
 
     <footer>
@@ -101,5 +173,37 @@
       <a href="back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
     </footer>
   </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const result = document.getElementById("contactResult");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中...";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (res.ok) {
+          result.innerHTML = `<div class="note-alert">お問い合わせを受け付けました。通常2〜3営業日以内にご返信します。</div>`;
+          form.reset();
+        } else {
+          result.innerHTML = `<div class="note-alert">送信に失敗しました。時間をおいて再度お試しください。</div>`;
+        }
+      } catch (err) {
+        result.innerHTML = `<div class="note-alert">通信エラーが発生しました。接続状況をご確認ください。</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "この内容で送信する";
+      }
+    });
+  </script>
 </body>
 </html>
