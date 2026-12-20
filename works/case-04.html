@@ -3,24 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
   <title>CASE-04 | You</title>
+  <link rel="icon" href="../images/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <a href="../index.html" class="logo">You</a>
-      <nav>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="../index.html" class="logo">You</a>
+      </div>
+      <nav class="header-nav">
         <a href="../index.html">Top</a>
+        <a href="../profile.html">Profile</a>
         <a href="../front/index.html">Works</a>
-        <a href="../front/index.html#commission">Commission</a>
+        <a href="../commission.html">Commission</a>
+        <a href="../contact.html">Contact</a>
       </nav>
     </header>
 
     <article class="card">
       <span class="tag">Private</span>
       <h1 style="margin: 6px 0 16px;">CASE-04：非公開依頼</h1>
-      <div class="work-hero">ACCESS RESTRICTED</div>
+      <div class="work-hero" style="display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.14em;">ACCESS RESTRICTED</div>
 
       <table class="meta-table">
         <tr><th>納品日</th><td>2026年11月14日</td></tr>
@@ -36,7 +45,15 @@
       </div>
     </article>
 
-    <footer>© 2026 You / Kotoha Kuratani</footer>
+    <footer>
+      <div class="footer-links">
+        <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.youtube.com/@K.Kuratani" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+      </div>
+      <a href="../back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
+    </footer>
   </div>
 </body>
 </html>
