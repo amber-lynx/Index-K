@@ -436,7 +436,7 @@ header.site-header {
 .header-search {
   display: flex;
   align-items: stretch;
-  width: 280px;
+  width: 320px;
   max-width: 100%;
   border: 1px solid var(--accent);
   border-radius: 0;
