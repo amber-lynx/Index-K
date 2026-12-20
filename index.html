@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You | K. Kuratani</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html" class="logo">You</a>
+      <nav>
+        <a href="front/index.html">Works</a>
+        <a href="front/index.html#commission">Commission</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <p class="status-badge">
+        <a href="back/index.html" class="secret-dot" title="">●</a> ご依頼受付中（残り1枠）
+      </p>
+      <h1>倉谷 琴葉 / K. Kuratani</h1>
+      <p>Webサイト・映像・グラフィックの個人制作を行っています。現在、新規案件を1件のみお受けしています。</p>
+    </section>
+
+    <section class="card">
+      <h2>サイト内検索</h2>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="キーワード・案件番号など">
+        <button id="searchBtn">検索</button>
+      </div>
+      <div id="searchResult" class="search-result"></div>
+    </section>
+
+    <footer>
+      <a href="back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
+    </footer>
+  </div>
+
+  <script>
+    const input = document.getElementById("searchInput");
+    const btn = document.getElementById("searchBtn");
+    const result = document.getElementById("searchResult");
+
+    function runSearch() {
+      const q = input.value.trim().toLowerCase();
+      if (!q) {
+        result.textContent = "キーワードを入力してください。";
+        return;
+      }
+      if (q === "you" || q === "あなた") {
+        result.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString()}）</div>`;
+      } else {
+        result.textContent = `「${input.value}」に一致する公開ページは見つかりませんでした。`;
+      }
+    }
+
+    btn.addEventListener("click", runSearch);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runSearch();
+    });
+  </script>
+</body>
+</html>
