@@ -322,6 +322,7 @@ footer {
     gap: 2px;
   }
   .meta-table th {
-    width: 100px;
+    width: auto;
+    padding-right: 16px;
   }
 }
