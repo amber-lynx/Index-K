@@ -415,3 +415,104 @@ footer {
     padding: 22px 20px;
   }
 }
+
+/* ヘッダー（参考サイト風の2段構成＋右上検索バー） */
+header.site-header {
+  display: block;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 28px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.header-search {
+  display: flex;
+  align-items: stretch;
+  width: 280px;
+  max-width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--card);
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.header-search input::placeholder {
+  color: var(--muted);
+}
+
+.header-search button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-search button:hover {
+  opacity: 0.88;
+}
+
+.header-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  background: var(--soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.header-nav a {
+  margin: 0;
+  padding: 2px 18px;
+  color: var(--text);
+  font-size: 0.9rem;
+  border-right: 1px solid var(--border);
+}
+
+.header-nav a:last-child {
+  border-right: none;
+}
+
+.header-nav a:hover {
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+  .header-search {
+    width: 100%;
+  }
+  .header-nav a {
+    padding: 4px 10px;
+    border-right: none;
+    font-size: 0.85rem;
+  }
+}
