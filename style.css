@@ -219,7 +219,9 @@ a.mini-box:hover {
 }
 
 .meta-table th {
-  width: 140px;
+  width: 220px;
+  white-space: nowrap;
+  padding-right: 24px;
   color: var(--muted);
   font-weight: normal;
 }
