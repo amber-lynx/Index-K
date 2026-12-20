@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>archive | KOTOHA KURATANI</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="back-mode">
+  <div class="container">
+    <header>
+      <a href="../index.html" class="logo">You [draft]</a>
+      <nav>
+        <a href="../index.html">Exit</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <p class="status-badge">管理名義：KOTOHA KURATANI / 最終更新：2026/11/14（同期停止中）</p>
+      <h2>破棄された依頼書メモ</h2>
+      <p>
+        依頼者名：（黒塗り）<br>
+        件名：「<strong>観測者</strong>」を2名確保するためのポータル制作<br>
+        備考：表のページとこの記録を同時に開いた2名に、次の案件番号を検索させること。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>内部ログ検索</h2>
+      <div class="search-box">
+        <input type="text" id="backSearch" placeholder="案件番号を入力">
+        <button id="backBtn">照合</button>
+      </div>
+      <div id="backResult" class="search-result"></div>
+    </section>
+
+    <footer>© 2026 You / archive</footer>
+  </div>
+
+  <script>
+    const input = document.getElementById("backSearch");
+    const btn = document.getElementById("backBtn");
+    const result = document.getElementById("backResult");
+
+    function runBackSearch() {
+      const q = input.value.trim().toUpperCase();
+      if (q === "CASE-04") {
+        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※相手側の画面に「<strong>観測者</strong>」と入力してください。<br><a href="../ending.html">→ 合流記録を見る</a></div>`;
+      } else {
+        result.textContent = "一致する内部ログがありません。";
+      }
+    }
+
+    btn.addEventListener("click", runBackSearch);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runBackSearch();
+    });
+  </script>
+</body>
+</html>
