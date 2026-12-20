@@ -19,28 +19,28 @@
 </head>
 <body>
   <div class="container">
-  <header class="site-header">
-        <div class="header-top">
-          <a href="index.html" class="logo">You</a>
-          <form class="header-search" onsubmit="return runSearch(event);">
-            <input type="text" id="searchInput" placeholder="キーワード検索">
-            <button type="submit">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <span>検索</span>
-            </button>
-          </form>
-        </div>
-        <nav class="header-nav">
-          <a href="index.html">Top</a>
-          <a href="profile.html">Profile</a>
-          <a href="front/index.html">Works</a>
-          <a href="commission.html">Commission</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-      </header>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="index.html" class="logo">You</a>
+        <form class="header-search" onsubmit="return runSearch(event, 'headerSearchInput');">
+          <input type="text" id="headerSearchInput" placeholder="キーワード検索">
+          <button type="submit">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>検索</span>
+          </button>
+        </form>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">Top</a>
+        <a href="profile.html">Profile</a>
+        <a href="front/index.html">Works</a>
+        <a href="commission.html">Commission</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
     <section class="card hero hero-with-banner">
       <div class="hero-banner">
@@ -80,7 +80,7 @@
       </div>
     </section>
 
-   <section class="card" id="works">
+    <section class="card" id="works">
       <h2 class="section-title">Works（ピックアップ実績）</h2>
       <div class="grid-2">
         <a href="works/case-01.html" class="mini-box">
@@ -128,12 +128,13 @@
 
     <section class="card" id="search">
       <h2 class="section-title">サイト内検索</h2>
-      <div class="search-box">
+      <form class="search-box" onsubmit="return runSearch(event, 'searchInput');">
         <input type="text" id="searchInput" placeholder="キーワード・案件番号など">
-        <button id="searchBtn">検索</button>
-      </div>
+        <button type="submit">検索</button>
+      </form>
       <div id="searchResult" class="search-result"></div>
     </section>
+
     <footer>
       <div class="footer-links">
         <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer">X</a>
@@ -146,17 +147,18 @@
   </div>
 
   <script>
-    const input = document.getElementById("searchInput");
-    const btn = document.getElementById("searchBtn");
     const result = document.getElementById("searchResult");
+    const searchSection = document.getElementById("search");
 
-    function runSearch() {
-      const q = input.value.trim().toLowerCase();
+    function runSearch(e, inputId) {
+      if (e) e.preventDefault();
+      const targetInput = document.getElementById(inputId);
+      const raw = targetInput.value.trim();
+      const q = raw.toLowerCase();
+
       if (!q) {
         result.textContent = "キーワードを入力してください。";
-        return;
-      }
-      if (q === "you" || q === "あなた") {
+      } else if (q === "you" || q === "あなた") {
         result.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString()}）</div>`;
       } else if (q === "case-01") {
         result.innerHTML = `<div class="note-alert">CASE-01：個人VTuber 公式サイト制作（2026/02）</div>`;
@@ -167,14 +169,15 @@
       } else if (q === "case-04") {
         result.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
       } else {
-        result.textContent = `「${input.value}」に一致する公開ページは見つかりませんでした。`;
+        result.textContent = `「${raw}」に一致する公開ページは見つかりませんでした。`;
       }
-    }
 
-    btn.addEventListener("click", runSearch);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") runSearch();
-    });
+      if (inputId === "headerSearchInput") {
+        document.getElementById("searchInput").value = raw;
+        searchSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return false;
+    }
   </script>
 </body>
 </html>
