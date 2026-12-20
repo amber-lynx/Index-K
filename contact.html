@@ -25,7 +25,7 @@
         ご依頼のご相談・お見積もりなどはこちらからご連絡ください。通常2〜3営業日以内にご返信します。
       </p>
 
-      <form id="contactForm" autocomplete="off">
+      <form id="contactForm" action="https://formspree.io/f/mwlbrpgj" method="POST" autocomplete="off">
         <div class="form-group">
           <label for="name">お名前（活動名可）</label>
           <input type="text" id="name" name="name" required>
@@ -55,7 +55,7 @@
           送信前に <a href="privacy.html" style="color: inherit;">プライバシーポリシー</a> をご確認ください。
         </p>
 
-        <button type="submit" class="btn btn-primary" style="cursor: pointer;">送信する</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="cursor: pointer;">送信する</button>
       </form>
 
       <div id="contactResult" class="search-result" style="margin-top: 16px;"></div>
