@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASE-04 | KOTOHA KURATANI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="back-mode">
+  <div class="container">
+    <section class="card">
+      <h1>CASE-04：確認完了</h1>
+      <p>
+        確認時刻：<span id="nowTime"></span><br>
+        この記録に2名が到達したことを確認しました。
+      </p>
+      <p>
+        管理名義：<strong>KOTOHA KURATANI</strong>（倉谷 琴葉）<br>
+        ……「残り1枠」というのは、依頼を受ける枠ではありません。<br>
+        次にここへ書き込まれる名前を待つための枠です。
+      </p>
+      <p><a href="index.html">トップへ戻る</a></p>
+    </section>
+  </div>
+  <script>
+    document.getElementById("nowTime").textContent = new Date().toLocaleString();
+  </script>
+</body>
+</html>
