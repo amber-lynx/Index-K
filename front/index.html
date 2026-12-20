@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works | K. Kuratani</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="../index.html" class="logo">You</a>
+      <nav>
+        <a href="../index.html">Top</a>
+        <a href="#commission">Commission</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>制作実績（Works）</h2>
+      <ul>
+        <li><strong>CASE-01</strong>：個人VTuber 公式サイト制作（2026/02）</li>
+        <li><strong>CASE-02</strong>：短編MV リリックデザイン（2026/05）</li>
+        <li><strong>CASE-03</strong>：イベント特設ページ（2026/08）</li>
+        <li><strong>CASE-04</strong>：非公開依頼（2026/11・納品済み）</li>
+      </ul>
+    </section>
+
+    <section class="card" id="commission">
+      <h2>ご依頼状況</h2>
+      <p>現在、<strong>残り1枠</strong>受付中です。過去の案件番号や合言葉がお分かりの方は、下の検索窓からも確認できます。</p>
+      <div class="search-box">
+        <input type="text" id="frontSearch" placeholder="キーワードを入力">
+        <button id="frontBtn">検索</button>
+      </div>
+      <div id="frontResult" class="search-result"></div>
+    </section>
+
+    <footer>© 2026 You / Kotoha Kuratani</footer>
+  </div>
+
+  <script>
+    const input = document.getElementById("frontSearch");
+    const btn = document.getElementById("frontBtn");
+    const result = document.getElementById("frontResult");
+
+    function runFrontSearch() {
+      const q = input.value.trim();
+      if (q === "観測者") {
+        result.innerHTML = `<div class="note-alert">照合成功。最後の依頼枠の記録が見つかりました。<br><a href="../ending.html">→ 記録を開く</a></div>`;
+      } else if (q.toUpperCase() === "CASE-04") {
+        result.textContent = "CASE-04 は公開設定になっていません。管理者ログを確認してください。";
+      } else {
+        result.textContent = "該当する公開データがありません。";
+      }
+    }
+
+    btn.addEventListener("click", runFrontSearch);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runFrontSearch();
+    });
+  </script>
+</body>
+</html>
