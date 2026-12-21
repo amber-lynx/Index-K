@@ -165,7 +165,6 @@
         <p>※お見積もり・ご相談は <a href="contact.html" style="color: inherit;">お問い合わせフォーム</a> または <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer" style="color: inherit;">X（DM）</a> より受け付けています。</p>
         <p style="margin-top: 12px; font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums;">Last updated: 2026.11.14</p>
       </div>
-      <div id="searchResult" class="search-result" style="margin-top: 16px;"></div>
     </section>
 
     <footer>
@@ -178,48 +177,5 @@
       <a href="back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
     </footer>
   </div>
-
-  <script>
-    const result = document.getElementById("searchResult");
-    const searchSection = document.getElementById("search");
-
-    function normalizeQuery(str) {
-      return str
-        .normalize("NFKC")
-        .trim()
-        .replace(/[ー―−‐–—]/g, "-")
-        .toLowerCase();
-    }
-
-    function runSearch(e, inputId) {
-      if (e) e.preventDefault();
-      const targetInput = document.getElementById(inputId);
-      const raw = targetInput.value.trim();
-      const q = normalizeQuery(raw);
-
-      if (!q) {
-        result.textContent = "キーワードを入力してください。";
-      } else if (q === "you" || q === "あなた") {
-        result.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString("ja-JP")}）<br>※更新を止めた下書きの入口は、ページ最下部の © 2026 に残っています。</div>`;
-      } else if (q === "case-01") {
-        result.innerHTML = `<div class="note-alert">CASE-01：個人VTuber 公式サイト制作（2026/02）</div>`;
-      } else if (q === "case-02") {
-        result.innerHTML = `<div class="note-alert">CASE-02：短編MV リリックデザイン（2026/05）</div>`;
-      } else if (q === "case-03") {
-        result.innerHTML = `<div class="note-alert">CASE-03：イベント特設ページ（2026/08）</div>`;
-      } else if (q === "case-04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
-      } else if (q === "観測者") {
-        result.innerHTML = `<div class="note-alert">照合ログを受信しました。<br>形式：<code>YOU-[12桁]</code><br>※「観測者」をひらがなにし、五十音順（ゐ・ゑ除く／小文字は大文字扱い：あ→01、か→06、ん→46）に変換。<br>※各番号を16進数<strong>2桁（0埋め／大文字・小文字どちらでも可）</strong>で連結し、裏の記録（© 2026）へ入力してください。</div>`;
-      } else {
-        result.textContent = `「${raw}」に一致する公開ページは見つかりませんでした。`;
-      }
-
-      if (inputId === "headerSearchInput") {
-        searchSection.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      return false;
-    }
-  </script>
 </body>
 </html>
