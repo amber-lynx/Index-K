@@ -1,0 +1,144 @@
+@charset "UTF-8";
+
+:root {
+  --back-bg: #111111;
+  --back-surface: #1a1a1a;
+  --back-surface-2: #222222;
+  --back-border: #333333;
+  --back-text: #e0e0e0;
+  --back-muted: #8a8a8a;
+  --back-accent: #a64b4b;
+}
+
+body.back-mode {
+  background-color: var(--back-bg);
+  color: var(--back-text);
+  font-family: "Zen Kaku Gothic New", sans-serif;
+}
+
+body.back-mode a {
+  color: inherit;
+}
+
+/* ヘッダー */
+body.back-mode header {
+  border-bottom: 1px solid var(--back-border);
+}
+
+body.back-mode .logo {
+  color: var(--back-text);
+  letter-spacing: 0.06em;
+}
+
+body.back-mode nav a {
+  color: var(--back-muted);
+}
+
+body.back-mode nav a:hover {
+  color: var(--back-text);
+}
+
+/* カード */
+body.back-mode .card {
+  background-color: var(--back-surface);
+  border: 1px solid var(--back-border);
+}
+
+body.back-mode .status-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--back-muted);
+  border: 1px solid var(--back-border);
+  background-color: var(--back-bg);
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* アーカイブカード・タグ */
+body.back-mode .mini-box {
+  background-color: var(--back-surface-2);
+  border: 1px solid var(--back-border);
+  color: var(--back-text);
+  text-decoration: none;
+}
+
+body.back-mode .mini-box:hover {
+  border-color: #555555;
+}
+
+body.back-mode .work-thumb {
+  background-color: var(--back-bg);
+  border: 1px solid var(--back-border);
+  color: var(--back-muted);
+  letter-spacing: 0.1em;
+}
+
+body.back-mode .tag {
+  background-color: #2a2a2a;
+  border: 1px solid #444444;
+  color: #b8b8b8;
+}
+
+/* 検索ボックス・アラート */
+body.back-mode .search-box input {
+  background-color: var(--back-bg);
+  border: 1px solid var(--back-border);
+  color: var(--back-text);
+}
+
+body.back-mode .search-box input::placeholder {
+  color: var(--back-muted);
+}
+
+body.back-mode .search-box button,
+body.back-mode .btn,
+body.back-mode a.btn {
+  background-color: var(--back-surface-2);
+  border: 1px solid #4a4a4a;
+  color: var(--back-text);
+}
+
+body.back-mode .search-box button:hover,
+body.back-mode .btn:hover,
+body.back-mode a.btn:hover {
+  background-color: #303030;
+}
+
+body.back-mode .note-alert {
+  background-color: #241919;
+  border-left: 3px solid var(--back-accent);
+  color: #e6d5d5;
+  padding: 12px 14px;
+}
+
+/* メタ情報（CASE-04用） */
+body.back-mode .meta-table td,
+body.back-mode .meta-row {
+  border-color: var(--back-border);
+}
+
+/* フッター */
+body.back-mode footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--back-border);
+  font-size: 0.82rem;
+  color: var(--back-muted);
+  text-align: center;
+}
+
+body.back-mode .footer-links {
+  margin-bottom: 8px;
+}
+
+body.back-mode .footer-links a {
+  color: var(--back-muted);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+body.back-mode .footer-links a:hover {
+  color: var(--back-text);
+}
