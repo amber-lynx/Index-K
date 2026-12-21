@@ -24,13 +24,13 @@ body {
 }
 
 body.back-mode {
-  --bg: #161719;
-  --card: #1f2124;
-  --text: #d8d8d6;
-  --muted: #8a8d91;
-  --border: #32353a;
-  --accent: #b85c5c;
-  --soft: #282b30;
+  --bg: #111111;
+  --card: #1a1a1a;
+  --text: #e0e0e0;
+  --muted: #8a8a8a;
+  --border: #333333;
+  --accent: #a64b4b;
+  --soft: #222222;
 }
 
 .container {
@@ -252,7 +252,14 @@ header.site-header {
   border-radius: 4px;
   text-decoration: none;
   font-size: 0.9rem;
+  font-family: inherit;
   border: 1px solid var(--accent);
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
 }
 
 .btn-primary {
@@ -362,7 +369,7 @@ a.mini-box:hover {
 }
 
 /* ========================================
-   テーブル・お知らせリスト
+   テーブル・お知らせリスト・稼働状況
 ======================================== */
 .meta-table {
   width: 100%;
@@ -410,6 +417,48 @@ a.mini-box:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.notes-box p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.notes-box p:last-child {
+  margin-bottom: 0;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.schedule-item {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: var(--bg);
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.schedule-closed {
+  color: var(--muted);
+}
+
+.schedule-open {
+  color: #3a9a6b;
+  font-weight: 500;
+}
+
+.schedule-consult {
+  color: var(--text);
+  font-weight: 500;
+}
+
 /* ========================================
    検索ボックス・フォーム
 ======================================== */
@@ -438,11 +487,193 @@ a.mini-box:hover {
   cursor: pointer;
 }
 
+.search-box button:hover {
+  opacity: 0.88;
+}
+
 .search-result {
   font-size: 0.9rem;
   color: var(--muted);
   min-height: 1.5em;
 }
 
+.req-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: var(--accent);
+  color: #fff;
+}
+
+.opt-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: auto;
+  margin: 0;
+}
+
+.contact-notes {
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.contact-notes p {
+  margin: 0 0 6px;
+}
+
+.contact-notes p:last-child {
+  margin-bottom: 0;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ========================================
+   フッター
+======================================== */
+footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer-links {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.secret-footer {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ========================================
+   スマホ対応（600px以下）
+======================================== */
+@media (max-width: 600px) {
+  .header-search {
+    width: 100%;
+  }
+
+  .header-nav a {
+    padding: 4px 12px;
+    border-right: none;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .hero-body {
+    padding: 20px;
+  }
+
+  .meta-table th,
+  .meta-table td {
+    display: block;
+    width: auto;
+    padding: 6px 4px;
+  }
+
+  .meta-table th {
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 0.82rem;
+    white-space: normal;
+  }
+
+  .news-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
