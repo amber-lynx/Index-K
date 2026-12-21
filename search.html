@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>検索結果 | You</title>
+  <title>検索結果 | Index-K</title>
   <link rel="icon" href="images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
   <div class="container">
     <header class="site-header">
       <div class="header-top">
-        <a href="index.html" class="logo">You</a>
+        <a href="index.html" class="logo">Index-K</a>
         <form class="header-search" action="search.html" method="get">
           <input type="text" name="s" id="headerSearchInput" placeholder="キーワード検索">
           <button type="submit">
@@ -87,7 +87,7 @@
         <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
-      <a href="back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
+      <a href="back/index.html" class="secret-footer">© 2026</a> K. Kuratani / Index-K
     </footer>
   </div>
 
@@ -111,11 +111,11 @@
     const q = normalizeQuery(raw);
 
     if (!raw) {
-      document.title = '"" の検索結果 | You';
+      document.title = '"" の検索結果 | Index-K';
       searchTitle.textContent = "検索キーワードが未入力です";
       searchBody.textContent = "キーワードを入力し、再度検索してください。";
     } else {
-      document.title = `「${raw}」の検索結果 | You`;
+      document.title = `「${raw}」の検索結果 | Index-K`;
       searchTitle.textContent = `「${raw}」の検索結果`;
 
       if (q === "you" || q === "あなた") {
