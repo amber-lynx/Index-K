@@ -210,8 +210,7 @@
       } else if (q === "case-04") {
         result.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
       } else if (q === "観測者") {
-        result.innerHTML = `<div class="note-alert">照合ログを受信しました。<br>認証コード：<strong>YOU-1114</strong><br>※裏の記録（© 2026）へ戻り、内部ログ検索に入力してください。</div>`;
-      } else {
+        result.innerHTML = `<div class="note-alert">照合ログを受信しました。<br>形式：<code>YOU-[12桁]</code><br>※「観測者」をひらがなにし、五十音順（ゐ・ゑ除く／小文字は大文字扱い：あ→01、か→06、ん→46）に変換。<br>※各番号を16進数<strong>2桁（0埋め／大文字・小文字どちらでも可）</strong>で連結し、裏の記録（© 2026）へ入力してください。</div>`;
         result.textContent = `「${raw}」に一致する公開ページは見つかりませんでした。`;
       }
 
