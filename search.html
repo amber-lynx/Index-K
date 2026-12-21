@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>検索結果 | You</title>
+  <link rel="icon" href="images/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <style>
+    .search-page-title {
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+    .search-page-body {
+      min-height: 180px;
+      font-size: 0.94rem;
+    }
+    .search-result-card {
+      display: block;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      text-decoration: none;
+      color: inherit;
+      margin-top: 12px;
+      transition: border-color 0.2s;
+    }
+    .search-result-card:hover {
+      border-color: var(--accent);
+    }
+    .search-result-card h2 {
+      margin: 4px 0 6px;
+      font-size: 1rem;
+    }
+    .search-result-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-top">
+        <a href="index.html" class="logo">You</a>
+        <form class="header-search" action="search.html" method="get">
+          <input type="text" name="s" id="headerSearchInput" placeholder="キーワード検索">
+          <button type="submit">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>検索</span>
+          </button>
+        </form>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">Top</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html#works">Works</a>
+        <a href="commission.html">Commission</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h1 id="searchTitle" class="search-page-title"></h1>
+      <div id="searchBody" class="search-page-body"></div>
+      <div style="margin-top: 28px;">
+        <a href="index.html" class="btn btn-outline">← トップページへ戻る</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.youtube.com/@K.Kuratani" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <a href="back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("s") || "").trim();
+    const searchInput = document.getElementById("headerSearchInput");
+    const searchTitle = document.getElementById("searchTitle");
+    const searchBody = document.getElementById("searchBody");
+
+    searchInput.value = raw;
+
+    function normalizeQuery(str) {
+      return str
+        .normalize("NFKC")
+        .trim()
+        .replace(/[ー―−‐–—]/g, "-")
+        .toLowerCase();
+    }
+
+    const q = normalizeQuery(raw);
+
+    if (!raw) {
+      document.title = '"" の検索結果 | You';
+      searchTitle.textContent = "検索キーワードが未入力です";
+      searchBody.textContent = "キーワードを入力し、再度検索してください。";
+    } else {
+      document.title = `「${raw}」の検索結果 | You`;
+      searchTitle.textContent = `「${raw}」の検索結果`;
+
+      if (q === "you" || q === "あなた") {
+        searchBody.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString("ja-JP")}）<br>※更新を止めた下書きの入口は、ページ最下部の © 2026 に残っています。</div>`;
+      } else if (q === "case-01") {
+        searchBody.innerHTML = `<a href="works/case-01.html" class="search-result-card"><span class="tag">Web Design</span><h2>CASE-01：個人VTuber 公式サイト制作</h2><p>2026/02 公開。プロフィール・スケジュール・グッズ案内をまとめた個人ポータル。</p></a>`;
+      } else if (q === "case-02") {
+        searchBody.innerHTML = `<a href="works/case-02.html" class="search-result-card"><span class="tag">Video / Motion</span><h2>CASE-02：短編MV リリックデザイン</h2><p>2026/05 公開。楽曲の空気感に合わせたタイポグラフィ演出を担当。</p></a>`;
+      } else if (q === "case-03") {
+        searchBody.innerHTML = `<a href="works/case-03.html" class="search-result-card"><span class="tag">Web Design</span><h2>CASE-03：イベント特設ページ</h2><p>2026/08 公開。参加者向けタイムテーブルおよび告知サイトの制作。</p></a>`;
+      } else if (q === "case-04") {
+        searchBody.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
+      } else if (q === "観測者") {
+        searchBody.innerHTML = `<div class="note-alert">照合ログを受信しました。<br>形式：<code>YOU-[12桁]</code><br>※「観測者」をひらがなにし、五十音順（ゐ・ゑ除く／小文字は大文字扱い：あ→01、か→06、ん→46）に変換。<br>※各番号を16進数<strong>2桁（0埋め／大文字・小文字どちらでも可）</strong>で連結し、裏の記録（© 2026）へ入力してください。</div>`;
+      } else {
+        searchBody.textContent = `「${raw}」に一致する公開ページは見つかりませんでした。`;
+      }
+    }
+  </script>
+</body>
+</html>
