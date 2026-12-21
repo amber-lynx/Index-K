@@ -195,13 +195,28 @@
       </ul>
     </section>
 
-    <section class="card" id="search">
-      <h2 class="section-title">サイト内検索</h2>
-      <form class="search-box" onsubmit="return runSearch(event, 'searchInput');">
-        <input type="text" id="searchInput" placeholder="キーワード・案件番号など">
-        <button type="submit">検索</button>
-      </form>
-      <div id="searchResult" class="search-result"></div>
+  <section class="card" id="search">
+      <h2 class="section-title">Schedule &amp; Notes（稼働状況・注意事項）</h2>
+      <div class="schedule-grid">
+        <div class="schedule-item">
+          <span>2026年11月</span>
+          <span class="schedule-closed">受付終了</span>
+        </div>
+        <div class="schedule-item">
+          <span>2026年12月</span>
+          <span class="schedule-open">● 残り1枠</span>
+        </div>
+        <div class="schedule-item">
+          <span>2027年1月〜</span>
+          <span class="schedule-closed">相談可</span>
+        </div>
+      </div>
+      <div class="notes-box">
+        <p>※掲載している制作実績・画像・文章の無断転載、二次利用、AI学習への利用はご遠慮ください。</p>
+        <p>※お見積もり・ご相談は <a href="contact.html" style="color: inherit;">お問い合わせフォーム</a> または <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer" style="color: inherit;">X（DM）</a> より受け付けています。</p>
+        <p style="margin-top: 12px; font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums;">Last updated: 2026.11.14</p>
+      </div>
+      <div id="searchResult" class="search-result" style="margin-top: 16px;"></div>
     </section>
 
     <footer>
@@ -242,7 +257,6 @@
       }
 
       if (inputId === "headerSearchInput") {
-        document.getElementById("searchInput").value = raw;
         searchSection.scrollIntoView({ behavior: "smooth", block: "center" });
       }
       return false;
