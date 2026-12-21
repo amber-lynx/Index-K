@@ -11,56 +11,82 @@
 }
 
 body.back-mode {
-  background-color: var(--back-bg);
-  color: var(--back-text);
-  font-family: "Zen Kaku Gothic New", sans-serif;
+  --bg: var(--back-bg);
+  --card: var(--back-surface);
+  --soft: var(--back-surface-2);
+  --border: var(--back-border);
+  --text: var(--back-text);
+  --muted: var(--back-muted);
+  --accent: var(--back-accent);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
 body.back-mode a {
   color: inherit;
 }
 
-/* ヘッダー */
+/* ヘッダー（back/index.html・case-04.html 両対応） */
 body.back-mode header {
-  border-bottom: 1px solid var(--back-border);
+  border-bottom: 1px solid var(--border);
+}
+
+body.back-mode header.site-header {
+  border-bottom: none;
 }
 
 body.back-mode .logo {
-  color: var(--back-text);
+  color: var(--text);
   letter-spacing: 0.06em;
 }
 
 body.back-mode nav a {
-  color: var(--back-muted);
+  color: var(--muted);
 }
 
 body.back-mode nav a:hover {
-  color: var(--back-text);
+  color: var(--text);
 }
 
-/* カード */
+body.back-mode .header-nav {
+  background-color: var(--soft);
+  border-top-color: var(--border);
+  border-bottom-color: var(--border);
+}
+
+body.back-mode .header-nav a {
+  color: var(--muted);
+  border-right-color: var(--border);
+}
+
+body.back-mode .header-nav a:hover {
+  color: var(--text);
+}
+
+/* カード・バッジ */
 body.back-mode .card {
-  background-color: var(--back-surface);
-  border: 1px solid var(--back-border);
+  background-color: var(--card);
+  border: 1px solid var(--border);
 }
 
 body.back-mode .status-badge {
   display: inline-block;
   font-size: 0.78rem;
-  color: var(--back-muted);
-  border: 1px solid var(--back-border);
-  background-color: var(--back-bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
   padding: 4px 10px;
   border-radius: 3px;
   margin-bottom: 12px;
   letter-spacing: 0.04em;
 }
 
-/* アーカイブカード・タグ */
+/* アーカイブカード・サムネイル・タグ */
 body.back-mode .mini-box {
-  background-color: var(--back-surface-2);
-  border: 1px solid var(--back-border);
-  color: var(--back-text);
+  background-color: var(--soft);
+  border: 1px solid var(--border);
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -68,10 +94,11 @@ body.back-mode .mini-box:hover {
   border-color: #555555;
 }
 
-body.back-mode .work-thumb {
-  background-color: var(--back-bg);
-  border: 1px solid var(--back-border);
-  color: var(--back-muted);
+body.back-mode .work-thumb,
+body.back-mode .work-hero {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
   letter-spacing: 0.1em;
 }
 
@@ -81,23 +108,23 @@ body.back-mode .tag {
   color: #b8b8b8;
 }
 
-/* 検索ボックス・アラート */
+/* 検索ボックス・ボタン・アラート */
 body.back-mode .search-box input {
-  background-color: var(--back-bg);
-  border: 1px solid var(--back-border);
-  color: var(--back-text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
 
 body.back-mode .search-box input::placeholder {
-  color: var(--back-muted);
+  color: var(--muted);
 }
 
 body.back-mode .search-box button,
 body.back-mode .btn,
 body.back-mode a.btn {
-  background-color: var(--back-surface-2);
+  background-color: var(--soft);
   border: 1px solid #4a4a4a;
-  color: var(--back-text);
+  color: var(--text);
 }
 
 body.back-mode .search-box button:hover,
@@ -108,24 +135,28 @@ body.back-mode a.btn:hover {
 
 body.back-mode .note-alert {
   background-color: #241919;
-  border-left: 3px solid var(--back-accent);
+  border-left: 3px solid var(--accent);
   color: #e6d5d5;
   padding: 12px 14px;
 }
 
 /* メタ情報（CASE-04用） */
-body.back-mode .meta-table td,
-body.back-mode .meta-row {
-  border-color: var(--back-border);
+body.back-mode .meta-table th,
+body.back-mode .meta-table td {
+  border-color: var(--border);
+}
+
+body.back-mode .meta-table th {
+  color: var(--muted);
 }
 
 /* フッター */
 body.back-mode footer {
   margin-top: 48px;
   padding-top: 18px;
-  border-top: 1px solid var(--back-border);
+  border-top: 1px solid var(--border);
   font-size: 0.82rem;
-  color: var(--back-muted);
+  color: var(--muted);
   text-align: center;
 }
 
@@ -134,36 +165,13 @@ body.back-mode .footer-links {
 }
 
 body.back-mode .footer-links a {
-  color: var(--back-muted);
+  color: var(--muted);
   text-decoration: none;
   margin: 0 10px;
 }
 
 body.back-mode .footer-links a:hover {
-  color: var(--back-text);
-}
-/* CASE-04（work-hero / meta-table / 共通変数）用 */
-body.back-mode {
-  --bg: var(--back-bg);
-  --surface: var(--back-surface);
-  --border: var(--back-border);
-  --text: var(--back-text);
-  --muted: var(--back-muted);
-}
-
-body.back-mode .work-hero {
-  background-color: var(--back-bg);
-  border: 1px solid var(--back-border);
-  color: var(--back-muted);
-}
-
-body.back-mode .meta-table th,
-body.back-mode .meta-table td {
-  border-color: var(--back-border);
-}
-
-body.back-mode .meta-table th {
-  color: var(--back-muted);
+  color: var(--text);
 }
 
 body.back-mode .secret-footer {
