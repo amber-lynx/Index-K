@@ -56,10 +56,22 @@
     const btn = document.getElementById("backBtn");
     const result = document.getElementById("backResult");
 
+    function normalizeQuery(str) {
+      return str
+        .normalize("NFKC")
+        .trim()
+        .replace(/[ー―−‐–—]/g, "-")
+        .toUpperCase();
+    }
+
     function runBackSearch() {
-      const q = input.value.trim().toUpperCase();
-      if (q === "CASE-04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※相手側の画面に「<strong>観測者</strong>」と入力してください。<br><a href="../ending.html" style="color: var(--accent);">→ 合流記録を見る</a></div>`;
+      const q = normalizeQuery(input.value);
+      if (!q) {
+        result.textContent = "案件番号または認証コードを入力してください。";
+      } else if (q === "CASE-04") {
+        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※表のページ側（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」と検索し、表示された認証コードを入力してください。</div>`;
+      } else if (q === "YOU-1114") {
+        result.innerHTML = `<div class="note-alert">観測者の照合が完了しました。<br><a href="../ending.html" style="color: var(--accent); text-decoration: underline;">→ 合流記録を見る</a></div>`;
       } else {
         result.textContent = "一致する内部ログがありません。";
       }
