@@ -4,19 +4,96 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>CASE-04 | You</title>
+  <title>CASE-04 | Index-K</title>
   <link rel="icon" href="../images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=3">
   <link rel="stylesheet" href="../back/back.css?v=3">
+  <style>
+    .case-visitor {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      font-variant-numeric: tabular-nums;
+    }
+    .trace-box {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.24);
+    }
+    .trace-title {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      opacity: 0.68;
+    }
+    .trace-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      font-variant-numeric: tabular-nums;
+    }
+    .trace-list li + li {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    .trace-time {
+      display: inline-block;
+      min-width: 112px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      opacity: 0.7;
+    }
+    .margin-line {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: rgba(235, 230, 220, 0.68);
+    }
+    .sync-memo {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 2px solid rgba(140, 196, 146, 0.65);
+      background: rgba(168, 204, 172, 0.06);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+    .sync-memo-label {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      opacity: 0.7;
+    }
+    .debug-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body class="back-mode">
   <div class="container">
     <header class="site-header">
       <div class="header-top">
-        <a href="../index.html" class="logo">You</a>
+        <a href="../index.html" class="logo">Index-K [draft]</a>
       </div>
       <nav class="header-nav">
         <a href="../index.html">Top</a>
@@ -30,15 +107,57 @@
     <article class="card">
       <span class="tag">Private</span>
       <h1 style="margin: 6px 0 16px;">CASE-04：非公開依頼</h1>
-      <div class="work-hero" style="display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.14em;">ACCESS RESTRICTED</div>
+      <div class="work-hero" style="display: flex; align-items: center; justify-content: center; letter-spacing: 0.12em; color: rgba(235, 230, 220, 0.55);">
+        ACCESS RESTRICTED / #04
+      </div>
 
       <table class="meta-table">
-        <tr><th>納品日</th><td>2026年11月14日</td></tr>
-        <tr><th>公開設定</th><td>非公開（依頼者希望により詳細を伏せています）</td></tr>
+        <tr>
+          <th>案件番号</th>
+          <td>CASE-04（#04）</td>
+        </tr>
+        <tr>
+          <th>納品日</th>
+          <td>2026年11月14日（23:14 以降 応答なし）</td>
+        </tr>
+        <tr>
+          <th>公開設定</th>
+          <td>非公開（依頼者希望により詳細を伏せています）</td>
+        </tr>
+        <tr>
+          <th>初回閲覧</th>
+          <td id="firstSeenCell">記録取得中…</td>
+        </tr>
       </table>
 
-      <div class="note-alert">
-        この案件の資料は一般公開されていません。
+      <div class="case-visitor" data-visitor-only style="display: none;">
+        照会中の閲覧者：<strong data-visitor-name></strong>（<span data-visitor-birth></span>）<br>
+        状態：CASE-04 閲覧履歴を端末内ログへ追記しました。
+      </div>
+
+      <div class="trace-box">
+        <p class="trace-title">更新差分メモ（2026/11/14 残置ログ）</p>
+        <ul class="trace-list">
+          <li><span class="trace-time">19:42 JST</span>原本データを公開フォルダから退避し、非公開化。</li>
+          <li><span class="trace-time">22:58 JST</span>管理側以外の操作で、案件名と公開設定がすり替えられた。</li>
+          <li><span class="trace-time">23:14 JST</span>倉谷 琴葉（K. Kuratani）の自動同期を停止。</li>
+        </ul>
+        <div class="margin-line">
+          欄外符：‹~ ▽ ■› / ‹§ #04 ⇄ ≡› / ‹~ ∥×›
+        </div>
+      </div>
+
+      <div id="syncMemo" class="sync-memo" style="display: none;">
+        <p class="sync-memo-label">同期窓内のみ表示（@XX:14-23）<span id="syncMemoBadge" class="debug-badge" style="display: none;">TEST</span></p>
+        <p style="margin: 0;">
+          原本の控えは #01〜#03 の作業ログ側にも分散させた。<br>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; opacity: 0.82;">[ ° → □ ]</span>
+        </p>
+      </div>
+
+      <div class="note-alert" style="margin-top: 20px;">
+        この案件の資料は一般公開されていません。<br>
+        表のページ（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」を照会するか、内部ログ検索へ案件番号・記号を入力してください。
       </div>
 
       <div style="margin-top: 28px;">
@@ -46,15 +165,81 @@
       </div>
     </article>
 
-    <footer>
-      <div class="footer-links">
-        <a href="https://x.com/K_Kuratani0210" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://www.youtube.com/@K.Kuratani" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="../contact.html">Contact</a>
-        <a href="../privacy.html">Privacy Policy</a>
-      </div>
-      <a href="../back/index.html" class="secret-footer">© 2026</a> You / Kotoha Kuratani
-    </footer>
+    <footer class="site-footer">© 2026 Index-K / archive</footer>
   </div>
+
+  <script>
+    const SEEN_KEY = "index_k_case04_seen_v1";
+    const SYNC_START_MIN = 14;
+    const SYNC_END_MIN = 23;
+
+    const params = new URLSearchParams(window.location.search);
+    const debugSync = params.get("debug_sync") === "1";
+
+    // visitor.js より先に ?reset=1 を検出して初回閲覧時刻も消去する
+    if (params.get("reset") === "1") {
+      try {
+        localStorage.removeItem(SEEN_KEY);
+      } catch (_) {}
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getJstParts() {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tokyo",
+        hour12: false,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const parts = {};
+      fmt.formatToParts(new Date()).forEach((p) => {
+        if (p.type !== "literal") parts[p.type] = Number(p.value);
+      });
+      if (parts.hour === 24) parts.hour = 0;
+      return parts;
+    }
+
+    function formatJstStamp(p) {
+      return `${p.year}/${pad(p.month)}/${pad(p.day)} ${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)} JST`;
+    }
+
+    // 初回閲覧時刻を保存・表示
+    const firstSeenCell = document.getElementById("firstSeenCell");
+    const nowParts = getJstParts();
+    let seenStamp = formatJstStamp(nowParts);
+    try {
+      const saved = localStorage.getItem(SEEN_KEY);
+      if (saved) {
+        seenStamp = saved;
+      } else {
+        localStorage.setItem(SEEN_KEY, seenStamp);
+      }
+    } catch (_) {}
+    firstSeenCell.textContent = seenStamp;
+
+    // 同期窓（毎時 14分〜23分）のあいだだけ退避メモを表示
+    const syncMemo = document.getElementById("syncMemo");
+    const syncMemoBadge = document.getElementById("syncMemoBadge");
+    function updateSyncMemo() {
+      const { minute } = getJstParts();
+      const inWindow = minute >= SYNC_START_MIN && minute <= SYNC_END_MIN;
+      if (inWindow || debugSync) {
+        syncMemo.style.display = "";
+        syncMemoBadge.style.display = !inWindow && debugSync ? "inline-block" : "none";
+      } else {
+        syncMemo.style.display = "none";
+      }
+    }
+    updateSyncMemo();
+    setInterval(updateSyncMemo, 10000);
+  </script>
+  <script src="../visitor.js?v=1"></script>
 </body>
 </html>
