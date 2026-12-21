@@ -142,3 +142,32 @@ body.back-mode .footer-links a {
 body.back-mode .footer-links a:hover {
   color: var(--back-text);
 }
+/* CASE-04（work-hero / meta-table / 共通変数）用 */
+body.back-mode {
+  --bg: var(--back-bg);
+  --surface: var(--back-surface);
+  --border: var(--back-border);
+  --text: var(--back-text);
+  --muted: var(--back-muted);
+}
+
+body.back-mode .work-hero {
+  background-color: var(--back-bg);
+  border: 1px solid var(--back-border);
+  color: var(--back-muted);
+}
+
+body.back-mode .meta-table th,
+body.back-mode .meta-table td {
+  border-color: var(--back-border);
+}
+
+body.back-mode .meta-table th {
+  color: var(--back-muted);
+}
+
+body.back-mode .secret-footer {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+}
