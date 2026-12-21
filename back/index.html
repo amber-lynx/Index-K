@@ -68,12 +68,20 @@
 
     function runBackSearch() {
       const q = normalizeQuery(input.value);
-      if (!q) {
+      const compact = q.replace(/[-\s]/g, "");
+
+      if (!compact) {
         result.textContent = "案件番号または認証コードを入力してください。";
-      } else if (q === "CASE-04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※表のページ側（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」と検索し、表示された認証コードを入力してください。</div>`;
-      } else if (q === "YOU-1114") {
+      } else if (compact === "CASE04") {
+        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※表のページ側（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」と検索し、導き出した認証コードを入力してください。</div>`;
+      } else if (compact === "YOU062E0F080C24") {
         result.innerHTML = `<div class="note-alert">観測者の照合が完了しました。<br><a href="../ending.html" style="color: var(--accent); text-decoration: underline;">→ 合流記録を見る</a></div>`;
+      } else if (compact === "YOU62EF8C24") {
+        result.innerHTML = `<div class="note-alert">形式エラー：各文字を16進数<strong>2桁（0埋め）</strong>で連結してください。</div>`;
+      } else if (compact === "YOU064615081236") {
+        result.innerHTML = `<div class="note-alert">形式エラー：10進数のままです。各番号を<strong>16進数</strong>に変換してください。</div>`;
+      } else if (compact === "062E0F080C24") {
+        result.innerHTML = `<div class="note-alert">形式エラー：接頭辞「<strong>YOU-</strong>」を付けて入力してください。</div>`;
       } else {
         result.textContent = "一致する内部ログがありません。";
       }
