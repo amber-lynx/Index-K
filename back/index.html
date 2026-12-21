@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="back.css">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <link rel="stylesheet" href="back.css?v=3">
 </head>
 <body class="back-mode">
   <div class="container">
@@ -30,19 +30,21 @@
         備考：表のページとこの記録を同時に開いた2名に、次の案件番号を検索させること。
       </p>
     </section>
+
     <section class="card">
-        <h2>非公開案件アーカイブ</h2>
-        <a href="../works/case-04.html" class="mini-box" style="display: block;">
-          <div class="work-thumb">ACCESS RESTRICTED</div>
-          <span class="tag">Private</span>
-          <h3>CASE-04：非公開依頼</h3>
-          <p>2026/11 納品。依頼者希望により詳細情報を非公開としています。</p>
-        </a>
-      </section>
+      <h2>非公開案件アーカイブ</h2>
+      <a href="../works/case-04.html" class="mini-box">
+        <div class="work-thumb">ACCESS RESTRICTED</div>
+        <span class="tag">Private</span>
+        <h3>CASE-04：非公開依頼</h3>
+        <p>2026/11 納品。依頼者希望により詳細情報を非公開としています。</p>
+      </a>
+    </section>
+
     <section class="card">
       <h2>内部ログ検索</h2>
       <div class="search-box">
-        <input type="text" id="backSearch" placeholder="案件番号を入力">
+        <input type="text" id="backSearch" placeholder="案件番号・認証コードを入力">
         <button id="backBtn">照合</button>
       </div>
       <div id="backResult" class="search-result"></div>
