@@ -4,18 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>archive | KOTOHA KURATANI</title>
+  <title>archive | Index-K</title>
   <link rel="icon" href="../images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=3">
   <link rel="stylesheet" href="back.css?v=3">
+  <style>
+    .margin-line {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: rgba(235, 230, 220, 0.65);
+    }
+    .margin-glyph {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: rgba(235, 230, 220, 0.72);
+    }
+    .sync-box {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .sync-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6b6b6b;
+    }
+    .sync-box.is-open {
+      border-color: rgba(168, 204, 172, 0.45);
+      background: rgba(168, 204, 172, 0.06);
+    }
+    .sync-box.is-open .sync-dot {
+      background: #8cc492;
+      box-shadow: 0 0 8px rgba(140, 196, 146, 0.6);
+    }
+    .sync-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+    .sync-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+    .sync-fragment {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 2px solid rgba(140, 196, 146, 0.65);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .sync-fragment-label {
+      margin: 0 0 6px;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      opacity: 0.65;
+    }
+    .sync-fragment-body {
+      margin: 0;
+    }
+    .debug-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+  </style>
 </head>
 <body class="back-mode">
   <div class="container">
     <header>
-      <a href="../index.html" class="logo">You [draft]</a>
+      <a href="../index.html" class="logo">Index-K [draft]</a>
       <nav>
         <a href="../index.html">Exit</a>
       </nav>
@@ -23,12 +117,39 @@
 
     <section class="card">
       <p class="status-badge">管理名義：KOTOHA KURATANI / 最終更新：2026/11/14（同期停止中）</p>
-      <h2>破棄された依頼書メモ</h2>
+      <h2>残置メモ（同期停止直前）</h2>
       <p>
         依頼者名：（黒塗り）<br>
-        件名：「<strong>観測者</strong>」を2名確保するためのポータル制作<br>
-        備考：表のページとこの記録を同時に開いた2名に、次の案件番号を検索させること。
+        <span data-visitor-only style="display: none;">被験者：<strong data-visitor-name></strong>（<span data-visitor-birth></span>）<br></span>
+        件名：Index-K 引き継ぎ用ポートフォリオの維持（残り1枠）<br>
+        備考：2026/11/14 以降、管理名義との連絡が途絶。<br>
+        毎時 14分〜23分の間のみ、バックアップ窓（┼）の保護が外れる。
       </p>
+      <div class="margin-line">
+        欄外符：‹§ #04 ⇄ ≡› / @XX:14-23 . ┼ ∥
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>定時同期ステータス</h2>
+      <div id="syncBox" class="sync-box">
+        <div class="sync-head">
+          <span id="syncStatus" class="sync-status">
+            <span class="sync-dot"></span>
+            <span id="syncLabel">SYNC OFFLINE</span>
+          </span>
+          <span id="syncClock" class="sync-clock">--:--:-- JST</span>
+        </div>
+        <p id="syncMeta" class="sync-meta">同期窓の状態を確認中…</p>
+        <div id="syncFragment" class="sync-fragment" style="display: none;">
+          <p class="sync-fragment-label">自動退避ログ（断片・同期中のみ閲覧可）</p>
+          <p class="sync-fragment-body">
+            2026/11/14 23:14 — 手動で同期を切り離した。<br>
+            改ざん前の記録はここには残していない。表の検索欄で「<strong>観測者</strong>」を照会すること。<br>
+            <span class="margin-glyph">‹~ ∥× . ~ ▽ ■ . ~ △ ┼›</span>
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -44,16 +165,96 @@
     <section class="card">
       <h2>内部ログ検索</h2>
       <div class="search-box">
-        <input type="text" id="backSearch" placeholder="案件番号・認証コードを入力">
+        <input type="text" id="backSearch" placeholder="案件番号・認証コード・記号を入力" autocomplete="off">
         <button id="backBtn" type="button">照合</button>
       </div>
       <div id="backResult" class="search-result"></div>
     </section>
 
-    <footer>© 2026 You / archive</footer>
+    <footer>© 2026 Index-K / archive</footer>
   </div>
 
   <script>
+    // 同期窓の設定（日本時間 / 毎時 14分〜23分）
+    const SYNC_START_MIN = 14;
+    const SYNC_END_MIN = 23;
+
+    // テスト用：URLに ?debug_sync=1 を付けると時間外でも同期中表示を確認できる
+    const debugSync = new URLSearchParams(window.location.search).get("debug_sync") === "1";
+
+    const syncBox = document.getElementById("syncBox");
+    const syncLabel = document.getElementById("syncLabel");
+    const syncClock = document.getElementById("syncClock");
+    const syncMeta = document.getElementById("syncMeta");
+    const syncFragment = document.getElementById("syncFragment");
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getJstNow() {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tokyo",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const parts = {};
+      fmt.formatToParts(new Date()).forEach((p) => {
+        if (p.type !== "literal") parts[p.type] = Number(p.value);
+      });
+      if (parts.hour === 24) parts.hour = 0;
+      return parts;
+    }
+
+    function formatRemain(totalSec) {
+      const safe = Math.max(0, totalSec);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${pad(m)}:${pad(s)}`;
+    }
+
+    function updateSyncPanel() {
+      const { hour, minute, second } = getJstNow();
+      syncClock.textContent = `${pad(hour)}:${pad(minute)}:${pad(second)} JST`;
+
+      const inWindow = minute >= SYNC_START_MIN && minute <= SYNC_END_MIN;
+      const isOpen = inWindow || debugSync;
+
+      if (isOpen) {
+        syncBox.classList.add("is-open");
+        syncLabel.innerHTML = debugSync
+          ? `SYNC ACTIVE<span class="debug-badge">TEST</span>`
+          : "SYNC ACTIVE";
+        syncFragment.style.display = "";
+
+        if (inWindow) {
+          const remainSec = (SYNC_END_MIN + 1 - minute) * 60 - second;
+          syncMeta.textContent = `バックアップ窓（┼）接続中 — 終了まで ${formatRemain(remainSec)}（@XX:${pad(SYNC_START_MIN)}-${pad(SYNC_END_MIN)}）`;
+        } else {
+          syncMeta.textContent = `テスト表示中（本来の同期窓：毎時 ${pad(SYNC_START_MIN)}分〜${pad(SYNC_END_MIN)}分）`;
+        }
+      } else {
+        syncBox.classList.remove("is-open");
+        syncLabel.textContent = "SYNC OFFLINE";
+        syncFragment.style.display = "none";
+
+        let nextHour = hour;
+        let remainSec;
+        if (minute < SYNC_START_MIN) {
+          remainSec = (SYNC_START_MIN - minute) * 60 - second;
+        } else {
+          nextHour = (hour + 1) % 24;
+          remainSec = (60 - minute + SYNC_START_MIN) * 60 - second;
+        }
+        syncMeta.textContent = `次回同期窓：${pad(nextHour)}:${pad(SYNC_START_MIN)} JST（あと ${formatRemain(remainSec)}） / ∥×`;
+      }
+    }
+
+    updateSyncPanel();
+    setInterval(updateSyncPanel, 1000);
+
     const input = document.getElementById("backSearch");
     const btn = document.getElementById("backBtn");
     const result = document.getElementById("backResult");
@@ -63,25 +264,32 @@
         .normalize("NFKC")
         .trim()
         .replace(/[ー―−‐–—]/g, "-")
+        .replace(/[～〜]/g, "~")
         .toUpperCase();
     }
 
     function runBackSearch() {
       const q = normalizeQuery(input.value);
-      const compact = q.replace(/[-\s]/g, "");
+      const compact = q.replace(/[-\s/]/g, "");
 
       if (!compact) {
-        result.textContent = "案件番号または認証コードを入力してください。";
-      } else if (compact === "CASE04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※表のページ側（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」と検索し、導き出した認証コードを入力してください。</div>`;
+        result.textContent = "案件番号・認証コード・記号を入力してください。";
+      } else if (compact === "CASE04" || compact === "#04") {
+        result.innerHTML = `<div class="note-alert">CASE-04 のログを復元しました。<br>※表のページ側（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」と検索し、表示された認証コードを入力してください。<br><span class="margin-glyph">‹§ #04 ⇄ ≡›</span></div>`;
       } else if (compact === "YOU062E0F080C24") {
-        result.innerHTML = `<div class="note-alert">観測者の照合が完了しました。<br><a href="../ending.html" style="color: var(--accent); text-decoration: underline;">→ 合流記録を見る</a></div>`;
-      } else if (compact === "YOU62EF8C24") {
-        result.innerHTML = `<div class="note-alert">形式エラー：各文字を16進数<strong>2桁（0埋め）</strong>で連結してください。</div>`;
-      } else if (compact === "YOU064615081236") {
-        result.innerHTML = `<div class="note-alert">形式エラー：10進数のままです。各番号を<strong>16進数</strong>に変換してください。</div>`;
+        result.innerHTML = `<div class="note-alert">照合が完了しました（第1記録）。<br><a href="../ending.html" style="color: var(--accent, #e5dcc8); text-decoration: underline;">→ 到達記録を見る</a></div>`;
       } else if (compact === "062E0F080C24") {
         result.innerHTML = `<div class="note-alert">形式エラー：接頭辞「<strong>YOU-</strong>」を付けて入力してください。</div>`;
+      } else if (["同期", "SYNC", "┼", "∥"].includes(compact)) {
+        result.innerHTML = `<div class="note-alert">自動同期バッチは 2026/11/14 に停止しました。<br>毎時 ${pad(SYNC_START_MIN)}分〜${pad(SYNC_END_MIN)}分の間のみ、監視外のバックアップ窓が開きます。<br><span class="margin-glyph">∥ = 同期 / ∥× = 停止 / ┼ = 窓</span></div>`;
+      } else if (["1114", "20261114"].includes(compact)) {
+        result.innerHTML = `<div class="note-alert">2026/11/14 23:14 以降、管理名義（倉谷 琴葉）との接続記録がありません。<br><span class="margin-glyph">‹~ ∥× . ~ ∅›</span></div>`;
+      } else if (["欄外", "欄外符", "MARGIN"].includes(compact)) {
+        result.innerHTML = `<div class="note-alert">管理名義がメモの余白に残していた私的な編集記号。<br>日本語の記録と並記された箇所を突き合わせて解読すること。</div>`;
+      } else if (["倉谷琴葉", "倉谷", "琴葉", "KOTOHAKURATANI", "K.KURATANI", "KURATANI", "~"].includes(compact)) {
+        result.innerHTML = `<div class="note-alert">管理名義：倉谷 琴葉（K. Kuratani）<br>状態：連絡途絶（2026/11/14〜） / 所在未確認<br><span class="margin-glyph">~ = 書き手 / ∅ = 不在</span></div>`;
+      } else if (compact === "観測者" || compact === "°") {
+        result.innerHTML = `<div class="note-alert">該当ログは表ページ（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で照会してください。</div>`;
       } else {
         result.textContent = "一致する内部ログがありません。";
       }
@@ -92,5 +300,6 @@
       if (e.key === "Enter") runBackSearch();
     });
   </script>
+  <script src="../visitor.js?v=1"></script>
 </body>
 </html>
