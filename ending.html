@@ -4,33 +4,294 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>CASE-04 | KOTOHA KURATANI</title>
+  <title>CASE-04：確認完了 | Index-K</title>
   <link rel="icon" href="images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="back/back.css?v=3">
+  <style>
+    .record-badge {
+      margin: 0 0 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      opacity: 0.68;
+    }
+    .record-meta {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      font-variant-numeric: tabular-nums;
+    }
+    .reveal-text {
+      margin: 18px 0;
+      line-height: 1.9;
+    }
+    .slot-box {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.26);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .slot-label {
+      margin: 0 0 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      opacity: 0.68;
+    }
+    .margin-line {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: rgba(235, 230, 220, 0.7);
+    }
+    .sync-box {
+      margin-top: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .sync-box.is-open {
+      border-color: rgba(168, 204, 172, 0.45);
+      background: rgba(168, 204, 172, 0.06);
+    }
+    .sync-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6b6b6b;
+    }
+    .sync-box.is-open .sync-dot {
+      background: #8cc492;
+      box-shadow: 0 0 8px rgba(140, 196, 146, 0.6);
+    }
+    .sync-meta {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+    .sync-draft {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 2px solid rgba(140, 196, 146, 0.65);
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.88rem;
+      line-height: 1.85;
+    }
+    .sync-draft-label {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      opacity: 0.68;
+    }
+    .debug-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 3px;
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+    .ending-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+  </style>
 </head>
 <body class="back-mode">
   <div class="container">
+    <header>
+      <a href="index.html" class="logo">Index-K [draft]</a>
+      <nav>
+        <a href="index.html">Exit</a>
+      </nav>
+    </header>
+
     <section class="card">
-      <h1>CASE-04：確認完了</h1>
-      <p>
-        確認時刻：<span id="nowTime"></span><br>
+      <p class="record-badge">ARCHIVE RECORD 01 / UNFINISHED</p>
+      <h1 style="margin: 0 0 12px;">CASE-04：確認完了</h1>
+
+      <div class="record-meta">
+        確認時刻：<span id="nowTime">取得中…</span><br>
+        <span id="case04SeenRow" style="display: none;">CASE-04 初回閲覧：<span id="case04SeenTime"></span><br></span>
+        認証コード：<code>YOU-062E0F080C24</code><br>
         この記録に2名が到達したことを確認しました。
-      </p>
-      <p>
+      </div>
+
+      <p class="reveal-text">
         管理名義：<strong>KOTOHA KURATANI</strong>（倉谷 琴葉）<br>
         ……「残り1枠」というのは、依頼を受ける枠ではありません。<br>
         次にここへ書き込まれる名前を待つための枠です。
       </p>
-      <p style="margin-top: 24px;">
-        <a href="index.html" style="color: var(--muted);">トップへ戻る</a>
-      </p>
+
+      <div class="slot-box">
+        <p class="slot-label">VACANT SLOT / #01</p>
+        <p style="margin: 0;">
+          <span data-visitor-only style="display: none;">仮登録候補：<strong data-visitor-name></strong>（<span data-visitor-birth></span>）<br></span>
+          状態：確定前の下書きとして待機中
+        </p>
+        <div class="margin-line">
+          欄外符：#01 □ → ° / [ ° → ■ ]
+        </div>
+      </div>
+
+      <div id="syncBox" class="sync-box">
+        <div class="sync-head">
+          <span class="sync-status">
+            <span class="sync-dot"></span>
+            <span id="syncLabel">SYNC OFFLINE</span>
+          </span>
+          <span id="syncClock" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; opacity: 0.72; font-variant-numeric: tabular-nums;">--:--:-- JST</span>
+        </div>
+        <p id="syncMeta" class="sync-meta">同期窓の状態を確認中…</p>
+        <div id="syncDraft" class="sync-draft" style="display: none;">
+          <p class="sync-draft-label">未送信下書き（同期窓内のみ閲覧可）</p>
+          <p style="margin: 0;">
+            まだ最終確認ではない。これは「入口」が閉じた記録にすぎない。<br>
+            もしこの枠が埋まる前に確かめるなら、#01〜#03 の作業痕と 2026/11/14 の差分を突き合わせてほしい。<br>
+            <span class="margin-line" style="display: block; border-top-color: rgba(168, 204, 172, 0.25);">‹~ ∥× . ~ ∅› / ~ ↺× ?</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="ending-actions">
+        <a href="back/index.html" class="btn btn-outline">← アーカイブへ戻る</a>
+        <a href="index.html" class="btn btn-outline">トップへ戻る</a>
+      </div>
     </section>
+
+    <footer class="site-footer">© 2026 Index-K / archive</footer>
   </div>
+
   <script>
-    document.getElementById("nowTime").textContent = new Date().toLocaleString();
+    const SEEN_KEY = "index_k_case04_seen_v1";
+    const SYNC_START_MIN = 10;
+    const SYNC_END_MIN = 25;
+
+    const debugSync = new URLSearchParams(window.location.search).get("debug_sync") === "1";
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getJstParts() {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Tokyo",
+        hour12: false,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const parts = {};
+      fmt.formatToParts(new Date()).forEach((p) => {
+        if (p.type !== "literal") parts[p.type] = Number(p.value);
+      });
+      if (parts.hour === 24) parts.hour = 0;
+      return parts;
+    }
+
+    function formatRemain(totalSec) {
+      const safe = Math.max(0, totalSec);
+      return `${pad(Math.floor(safe / 60))}:${pad(safe % 60)}`;
+    }
+
+    const now = getJstParts();
+    document.getElementById("nowTime").textContent =
+      `${now.year}/${pad(now.month)}/${pad(now.day)} ${pad(now.hour)}:${pad(now.minute)}:${pad(now.second)} JST`;
+
+    // CASE-04 の初回閲覧履歴が残っていれば表示
+    try {
+      const seen = localStorage.getItem(SEEN_KEY);
+      if (seen) {
+        document.getElementById("case04SeenTime").textContent = seen;
+        document.getElementById("case04SeenRow").style.display = "";
+      }
+    } catch (_) {}
+
+    const syncBox = document.getElementById("syncBox");
+    const syncLabel = document.getElementById("syncLabel");
+    const syncClock = document.getElementById("syncClock");
+    const syncMeta = document.getElementById("syncMeta");
+    const syncDraft = document.getElementById("syncDraft");
+
+    function updateSyncPanel() {
+      const { hour, minute, second } = getJstParts();
+      syncClock.textContent = `${pad(hour)}:${pad(minute)}:${pad(second)} JST`;
+
+      const inWindow = minute >= SYNC_START_MIN && minute <= SYNC_END_MIN;
+      const isOpen = inWindow || debugSync;
+
+      if (isOpen) {
+        syncBox.classList.add("is-open");
+        syncLabel.innerHTML = debugSync
+          ? `SYNC ACTIVE<span class="debug-badge">TEST</span>`
+          : "SYNC ACTIVE";
+        syncDraft.style.display = "";
+
+        if (inWindow) {
+          const remainSec = (SYNC_END_MIN + 1 - minute) * 60 - second;
+          syncMeta.textContent = `バックアップ窓（┼）接続中 — 終了まで ${formatRemain(remainSec)}（@XX:${pad(SYNC_START_MIN)}-${pad(SYNC_END_MIN)}）`;
+        } else {
+          syncMeta.textContent = `テスト表示中（本来の同期窓：毎時 ${pad(SYNC_START_MIN)}分〜${pad(SYNC_END_MIN)}分）`;
+        }
+      } else {
+        syncBox.classList.remove("is-open");
+        syncLabel.textContent = "SYNC OFFLINE";
+        syncDraft.style.display = "none";
+
+        let nextHour = hour;
+        let remainSec;
+        if (minute < SYNC_START_MIN) {
+          remainSec = (SYNC_START_MIN - minute) * 60 - second;
+        } else {
+          nextHour = (hour + 1) % 24;
+          remainSec = (60 - minute + SYNC_START_MIN) * 60 - second;
+        }
+        syncMeta.textContent = `次回同期窓：${pad(nextHour)}:${pad(SYNC_START_MIN)} JST（あと ${formatRemain(remainSec)}） / ∥×`;
+      }
+    }
+
+    updateSyncPanel();
+    setInterval(updateSyncPanel, 1000);
   </script>
+  <script src="visitor.js?v=1"></script>
 </body>
 </html>

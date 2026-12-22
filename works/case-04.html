@@ -148,7 +148,7 @@
       </div>
 
       <div id="syncMemo" class="sync-memo" style="display: none;">
-        <p class="sync-memo-label">同期窓内のみ表示（@XX:14-23）<span id="syncMemoBadge" class="debug-badge" style="display: none;">TEST</span></p>
+        <p class="sync-memo-label">同期窓内のみ表示（@XX:10-25）<span id="syncMemoBadge" class="debug-badge" style="display: none;">TEST</span></p>
         <p style="margin: 0;">
           原本の控えは #01〜#03 の作業ログ側にも分散させた。<br>
           <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; opacity: 0.82;">[ ° → □ ]</span>
@@ -170,8 +170,8 @@
 
   <script>
     const SEEN_KEY = "index_k_case04_seen_v1";
-    const SYNC_START_MIN = 14;
-    const SYNC_END_MIN = 23;
+    const SYNC_START_MIN = 10;
+    const SYNC_END_MIN = 25;
 
     const params = new URLSearchParams(window.location.search);
     const debugSync = params.get("debug_sync") === "1";
@@ -224,7 +224,7 @@
     } catch (_) {}
     firstSeenCell.textContent = seenStamp;
 
-    // 同期窓（毎時 14分〜23分）のあいだだけ退避メモを表示
+    // 同期窓（毎時 10分〜25分）のあいだだけ退避メモを表示
     const syncMemo = document.getElementById("syncMemo");
     const syncMemoBadge = document.getElementById("syncMemoBadge");
     function updateSyncMemo() {
