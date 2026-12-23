@@ -55,13 +55,13 @@
       font-size: 0.82rem;
       opacity: 0.7;
     }
-    .margin-line {
+    .trace-note {
       margin-top: 14px;
       padding-top: 10px;
       border-top: 1px dashed rgba(255, 255, 255, 0.16);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
       color: rgba(235, 230, 220, 0.68);
     }
     .sync-memo {
@@ -77,6 +77,14 @@
       font-size: 0.75rem;
       letter-spacing: 0.05em;
       opacity: 0.7;
+    }
+    .residue-code {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      color: rgba(200, 230, 204, 0.9);
     }
     .debug-badge {
       display: inline-block;
@@ -131,7 +139,7 @@
       </table>
 
       <div class="case-visitor" data-visitor-only style="display: none;">
-        照会中の閲覧者：<strong data-visitor-name></strong>（<span data-visitor-birth></span>）<br>
+        被検体（閲覧記録）：<strong data-visitor-name></strong>（<span data-visitor-birth></span>）<br>
         状態：CASE-04 閲覧履歴を端末内ログへ追記しました。
       </div>
 
@@ -139,25 +147,26 @@
         <p class="trace-title">更新差分メモ（2026/11/14 残置ログ）</p>
         <ul class="trace-list">
           <li><span class="trace-time">19:42 JST</span>原本データを公開フォルダから退避し、非公開化。</li>
-          <li><span class="trace-time">22:58 JST</span>管理側以外の操作で、案件名と公開設定がすり替えられた。</li>
+          <li><span class="trace-time">22:58 JST</span>管理側以外の操作で、案件名と公開設定が書き換えられた。</li>
           <li><span class="trace-time">23:14 JST</span>倉谷 琴葉（K. Kuratani）の自動同期を停止。</li>
         </ul>
-        <div class="margin-line">
-          欄外符：‹~ ▽ ■› / ‹§ #04 ⇄ ≡› / ‹~ ∥×›
+        <div class="trace-note">
+          SPEC_NOTE: 2026/11/14 以降の残置記録では、ID変換が旧規格（01〜2E）から拡張規格（2F〜4C）へ移行している。
         </div>
       </div>
 
       <div id="syncMemo" class="sync-memo" style="display: none;">
-        <p class="sync-memo-label">同期窓内のみ表示（@XX:10-25）<span id="syncMemoBadge" class="debug-badge" style="display: none;">TEST</span></p>
+        <p class="sync-memo-label">同期窓内のみ表示（XX:10-25）<span id="syncMemoBadge" class="debug-badge" style="display: none;">TEST</span></p>
         <p style="margin: 0;">
           原本の控えは #01〜#03 の作業ログ側にも分散させた。<br>
-          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; opacity: 0.82;">[ ° → □ ]</span>
+          管理IDは旧規格のままでは照合できない。拡張表で読み直してから、表の検索窓へ。<br>
+          <span class="residue-code">RESIDUE_04: 16 32 2B</span>
         </p>
       </div>
 
       <div class="note-alert" style="margin-top: 20px;">
         この案件の資料は一般公開されていません。<br>
-        表のページ（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓で「<strong>観測者</strong>」を照会するか、内部ログ検索へ案件番号・記号を入力してください。
+        照合可能な管理IDを取得した場合は、表のページ（<a href="../index.html" style="text-decoration: underline;">Top</a>）の検索窓へ直接入力してください。
       </div>
 
       <div style="margin-top: 28px;">
@@ -224,12 +233,12 @@
     } catch (_) {}
     firstSeenCell.textContent = seenStamp;
 
-    // 同期窓（毎時 10分〜25分）のあいだだけ退避メモを表示
+    // 同期窓（毎時 10分00秒〜24分59秒 JST）のあいだだけ退避メモを表示
     const syncMemo = document.getElementById("syncMemo");
     const syncMemoBadge = document.getElementById("syncMemoBadge");
     function updateSyncMemo() {
       const { minute } = getJstParts();
-      const inWindow = minute >= SYNC_START_MIN && minute <= SYNC_END_MIN;
+      const inWindow = minute >= SYNC_START_MIN && minute < SYNC_END_MIN;
       if (inWindow || debugSync) {
         syncMemo.style.display = "";
         syncMemoBadge.style.display = !inWindow && debugSync ? "inline-block" : "none";
@@ -238,7 +247,7 @@
       }
     }
     updateSyncMemo();
-    setInterval(updateSyncMemo, 10000);
+    setInterval(updateSyncMemo, 5000);
   </script>
   <script src="../visitor.js?v=1"></script>
 </body>
