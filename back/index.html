@@ -207,15 +207,6 @@
       </a>
     </section>
 
-    <section class="card">
-      <h2>内部ログ検索</h2>
-      <div class="search-box">
-        <input type="text" id="backSearch" placeholder="案件番号・管理IDを入力" autocomplete="off">
-        <button id="backBtn" type="button">照合</button>
-      </div>
-      <div id="backResult" class="search-result"></div>
-    </section>
-
     <footer>© 2026 Index-K / archive</footer>
   </div>
 
@@ -300,57 +291,6 @@
 
     updateSyncPanel();
     setInterval(updateSyncPanel, 1000);
-
-    const input = document.getElementById("backSearch");
-    const btn = document.getElementById("backBtn");
-    const result = document.getElementById("backResult");
-
-    function normalizeQuery(str) {
-      return str
-        .normalize("NFKC")
-        .trim()
-        .replace(/[ー―−‐–—]/g, "-")
-        .toUpperCase();
-    }
-
-    function runBackSearch() {
-      const q = normalizeQuery(input.value);
-      const compact = q.replace(/[-\s/:,]/g, "");
-      const bareHex = compact.replace(/^YOU/, "");
-
-      if (!compact) {
-        result.textContent = "案件番号または管理IDを入力してください。";
-      } else if (compact === "CASE04" || compact === "#04") {
-        result.innerHTML = `<div class="note-alert">CASE-04 の退避ログを照合しました。<br>詳細は <a href="../works/case-04.html" style="text-decoration: underline;">CASE-04：非公開依頼</a> を確認してください。<br>また、登録参照ID（<span class="code-inline">YOU-062E0F080C24</span>）の<strong>旧仕様→拡張仕様</strong>への再変換が未完了です。</div>`;
-      } else if (bareHex === "062E0F080C48") {
-        result.innerHTML = `<div class="note-alert">拡張管理IDの照合が完了しました。<br><a href="../ending.html" style="color: #e6d5d5; text-decoration: underline;">→ 最終記録を開く</a></div>`;
-      } else if (bareHex === "062E0F080C24") {
-        result.innerHTML = `<div class="note-alert">旧仕様（46文字：01〜2E）のIDです。<br>この記録庫では小文字・濁音を含む<strong>拡張仕様（76文字：01〜4C）</strong>に変換して再照合してください。<br>※拡張テーブル（2F〜4C）は毎時 ${pad(SYNC_START_MIN)}分〜${pad(SYNC_END_MIN)}分の退避ウィンドウで確認できます。</div>`;
-      } else if (bareHex === "62EF8C24" || bareHex === "62EF8C48") {
-        result.innerHTML = `<div class="note-alert">形式エラー：各文字を16進数<strong>2桁（0埋め）</strong>で連結してください。</div>`;
-      } else if (bareHex === "064615081236" || bareHex === "064615081272") {
-        result.innerHTML = `<div class="note-alert">形式エラー：10進数のままです。各番号を<strong>16進数</strong>に変換してください。</div>`;
-      } else if (bareHex === "062E0C") {
-        result.innerHTML = `<div class="note-alert">そのコードは外部メモ（<a href="../notes/index.html" style="text-decoration: underline;">k. memo</a>）の下書きロック用です。</div>`;
-      } else if (bareHex === "151F042D264015") {
-        result.innerHTML = `<div class="note-alert">断片ログ照合（LOG_A）：<br>――呼べば、向こう側の目録へ本登録されます。</div>`;
-      } else if (bareHex === "0A0A1A143529410739") {
-        result.innerHTML = `<div class="note-alert">断片ログ照合（LOG_B）：<br>――最終記録から閉鎖手続きへ進めます。ただし、本当に終わる保証はありません。</div>`;
-      } else if (["同期", "SYNC"].includes(compact)) {
-        result.innerHTML = `<div class="note-alert">自動同期バッチは 2026/11/14 23:14 に手動停止しました。<br>毎時 ${pad(SYNC_START_MIN)}分〜${pad(SYNC_END_MIN)}分の間のみ、書き換えが途切れて退避ウィンドウが開きます。</div>`;
-      } else if (["1114", "20261114"].includes(compact)) {
-        result.innerHTML = `<div class="note-alert">2026/11/14 23:14 以降、管理名義（倉谷 琴葉）との接続記録がありません。<br>同日以降に公開領域へ現れた投稿は、別系統からの上書きとみられます。</div>`;
-      } else if (["倉谷琴葉", "倉谷", "琴葉", "KOTOHAKURATANI", "K.KURATANI", "KURATANI"].includes(compact)) {
-        result.innerHTML = `<div class="note-alert">管理名義：倉谷 琴葉（K. Kuratani）<br>状態：連絡途絶（2026/11/14〜） / 所在未確認</div>`;
-      } else {
-        result.textContent = "一致する内部ログがありません。";
-      }
-    }
-
-    btn.addEventListener("click", runBackSearch);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") runBackSearch();
-    });
   </script>
   <script src="../visitor.js?v=1"></script>
 </body>
