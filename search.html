@@ -18,6 +18,30 @@
     .search-summary strong {
       color: var(--text);
     }
+    .search-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--soft, rgba(0, 0, 0, 0.02));
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+    }
+    .search-meta-bar button {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--card, #fff);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
     .search-list {
       display: grid;
       gap: 14px;
@@ -55,10 +79,18 @@
       font-size: 0.9rem;
       line-height: 1.85;
     }
+    .hidden-hit.decoded-hit {
+      border-left-color: #2c7a7b;
+      background: #eef6f5;
+      color: #1c3130;
+    }
     .hidden-hit a {
       color: #6b2e2e;
       font-weight: 700;
       text-decoration: underline;
+    }
+    .hidden-hit.decoded-hit a {
+      color: #1f5c5d;
     }
     .code-chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -105,6 +137,13 @@
 
     <section class="card">
       <h1 class="section-title" style="font-size: 1.2rem;">検索結果</h1>
+      <div class="search-meta-bar">
+        <span id="syncStatus">SYNC: CHECKING...</span>
+        <span>
+          <span id="stepProgress">STEP UNLOCKED: 0 / 10</span>
+          <button type="button" id="resetStepsBtn">リセット</button>
+        </span>
+      </div>
       <div id="searchBody"></div>
       <div style="margin-top: 24px;">
         <a href="index.html" class="btn btn-outline">← トップページへ戻る</a>
@@ -123,6 +162,30 @@
   </div>
 
   <script>
+    // 76文字 ひらがな <-> 16進数 変換テーブル（01〜4C）
+    const HIRA_TO_HEX = {
+      "あ":"01","い":"02","う":"03","え":"04","お":"05",
+      "か":"06","き":"07","く":"08","け":"09","こ":"0A",
+      "さ":"0B","し":"0C","す":"0D","せ":"0E","そ":"0F",
+      "た":"10","ち":"11","つ":"12","て":"13","と":"14",
+      "な":"15","に":"16","ぬ":"17","ね":"18","の":"19",
+      "は":"1A","ひ":"1B","ふ":"1C","へ":"1D","ほ":"1E",
+      "ま":"1F","み":"20","む":"21","め":"22","も":"23",
+      "や":"24","ゆ":"25","よ":"26",
+      "ら":"27","り":"28","る":"29","れ":"2A","ろ":"2B",
+      "わ":"2C","を":"2D","ん":"2E",
+      "が":"2F","ぎ":"30","ぐ":"31","げ":"32","ご":"33",
+      "ざ":"34","じ":"35","ず":"36","ぜ":"37","ぞ":"38",
+      "だ":"39","ぢ":"3A","づ":"3B","で":"3C","ど":"3D",
+      "ば":"3E","び":"3F","ぶ":"40","べ":"41","ぼ":"42",
+      "ぱ":"43","ぴ":"44","ぷ":"45","ぺ":"46","ぽ":"47",
+      "ゃ":"48","ゅ":"49","ょ":"4A","っ":"4B","ー":"4C"
+    };
+
+    const HEX_TO_HIRA = Object.fromEntries(
+      Object.entries(HIRA_TO_HEX).map(([k, v]) => [v, k])
+    );
+
     const PUBLIC_PAGES = [
       {
         title: "CASE-01：個人VTuber 公式サイト制作",
@@ -175,6 +238,90 @@
       }
     ];
 
+    // メインワード（Step 1〜10：16進数で通過、ひらがな入力はフィルター演出）
+    const MAIN_KEYWORDS = [
+      { step: 1,  hira: "しすてむ",     hex: "0C0D1321",     title: "STEP 01｜保守ステータス：同期制御",       desc: "定期同期ジョブは停止していません。毎時10〜25分のウィンドウを確認してください。", href: "back/status.html" },
+      { step: 2,  hira: "どうきまど",   hex: "3D03071F3D",   title: "STEP 02｜XX:10〜25 接続ログ・チャット",   desc: "同期窓で開く社内チャット（Slack/Teams風）の参照ルート。",                      href: "back/chat.html" },
+      { step: 3,  hira: "みかいしゅう", hex: "2006020C4903", title: "STEP 03｜未回収ログ一覧",                 desc: "消失前に取り残された断片データ。花芽 瑠衣のボツUIと照合可能。",                href: "internal/uncollected.html" },
+      { step: 4,  hira: "きょうかい",   hex: "074A030602",   title: "STEP 04｜外部領域（未知言語）への経路",   desc: "通常ドメイン外のインターフェースへ接続する記録。",                              href: "back/index.html" },
+      { step: 5,  hira: "かんそくしゃ", hex: "062E0F080C24", title: "STEP 05｜ID: YOU-062E0F080C24 照会",      desc: "観測者の識別ルールを解除。丹頭 花地の承認ログと関連記録へ進みます。",            href: "internal/observer.html" },
+      { step: 6,  hira: "つぎまど",     hex: "12301F3D",     title: "STEP 06｜CASE-04 内部仕様書",             desc: "制作環境ごと観測範囲に含まれた経緯が記録された仕様書。",                      href: "works/case-04-spec.html" },
+      { step: 7,  hira: "げんてい",     hex: "322E1302",     title: "STEP 07｜抽出条件・対象ログ",             desc: "検索・同期・解読を実行した閲覧端末の登録条件。",                              href: "internal/conditions.html" },
+      { step: 8,  hira: "ひけんしゃ",   hex: "1B092E0C48",   title: "STEP 08｜被験者登録リスト",               desc: "現在接続中のセッションを含む、記録対象の閲覧者一覧。",                        href: "back/subjects.html" },
+      { step: 9,  hira: "さいせつぞく", hex: "0B020E123808", title: "STEP 09｜隔離領域 再接続プロトコル",      desc: "琴葉の紐付け座標と最終鍵のヒントを照合します。",                              href: "back/reconnect.html" },
+      { step: 10, hira: "ことのは",     hex: "0A14191A",     title: "STEP 10｜最終記録：K. Kuratani",          desc: "隔離ロック解除。救出／閉鎖の最終処置へ進みます。",                            href: "ending.html" }
+    ];
+
+    // サブワード（そのまま通る表・調査ワード）
+    const NORMAL_KEYWORDS = [
+      { keys: ["倉"],                       title: "該当メンバー：2件（倉谷 琴葉 / 華倉 結奈江）", desc: "2名の最終アクセス時刻に同一の同期ログ（XX:10〜25）が検出されています。", href: null },
+      { keys: ["1025", "同期", "同期窓"],      title: "定期実行ウィンドウ：XX:10〜25",             desc: "毎時 10分〜25分（JST）のみ、社内チャットおよび外部ノードが同期します。",    href: null },
+      { keys: ["安野", "静", "anno", "shizu"], title: "安野 静（Anno Shizu）",                     desc: "技術・システム担当。76文字変換仕様と定期バッチの検証メモを残しています。",  href: null },
+      { keys: ["花芽", "瑠衣", "kaga", "rui"], title: "花芽 瑠衣（Kaga Rui）",                     desc: "デザイン／UI表現担当。未知の言語サイトと共通するボツUIの痕跡があります。",   href: null },
+      { keys: ["丹頭", "花地", "kach", "tanzu"], title: "丹頭 花地（TANZU KACH）",                 desc: "代表／統括。公開情報が極端に少なく、CASE-04 の承認欄にのみ署名が残存。",    href: null },
+      { keys: ["華倉", "結奈江", "かぐら", "ゆなえ", "kagura"], title: "華倉 結奈江（Yunae Kagura）", desc: "広報・PR／サウンド担当。予約投稿のズレと環境音 rec_00 の記録があります。",  href: null },
+      { keys: ["sanzu", "ikaruga"],          title: "削除済みパス断片",                          desc: "安野（/sanzu/）および花芽（/ikaruga/）の旧ブランチ・フォルダ痕跡。",        href: null },
+      { keys: ["coffee", "珈琲"],            title: "社内備品メモ：デカフェ豆",                  desc: "「デカフェ補充済み／最終発注：消失前日」。",                                href: null },
+      { keys: ["build-04", "build04"],       title: "ビルド履歴：build-04",                      desc: "XX:10〜25 の時間帯のみ、未登録エンドポイントへ自動プッシュが走った記録。",  href: null },
+      { keys: ["#cccccc", "cccccc", "灰窓"],   title: "カラーパレットメモ：#CCCCCC",               desc: "「背景色を切り替えると、向こう側のUI構造だけ浮かび上がる」。",              href: null },
+      { keys: ["nda", "契約書"],             title: "秘密保持契約（抜粋）",                      desc: "「観測対象は社内端末および登録クリエイターに限定されない」。",              href: null },
+      { keys: ["rec_00", "rec00", "無音"],     title: "テスト収録メモ：rec_00",                    desc: "「00:10〜00:25 の間だけ、規則的な信号が混入している」。",                    href: null }
+    ];
+
+    // サブワード（ひらがな弾き＋16進数通過）
+    const ENCODED_SUB_KEYWORDS = [
+      { hira: "しず",   hex: "0C36",     title: "非公開メモ：安野 静",               desc: "「この定期窓、俺が組んだタイマーじゃない。向こうの周期に合わせただけだ」" },
+      { hira: "るい",   hex: "2902",     title: "非公開メモ：花芽 瑠衣",             desc: "「未知のサイトで見かけたUI配置、私が納品前に捨てたはずのワイヤーフレームと同じだ」" },
+      { hira: "きおく", hex: "070508",   title: "未公開メモ断片：倉谷 琴葉",         desc: "「消えたのは会社じゃなく、こっちの日常のほうかもしれない」" },
+      { hira: "いそう", hex: "020F03",   title: "技術解説ログ：位相重なり",          desc: "「2つのサーバーの位相が毎時10〜25分だけ重なる現象だ」" },
+      { hira: "ぼつあん", hex: "4212012E", title: "ボツ案資料：初期ワイヤーフレーム",  desc: "未知の言語サイトと同じボタン配置を持つ、採用されなかった初期案のメモ。" },
+      { hira: "のいず", hex: "190236",   title: "解析結果：環境音ノイズ",            desc: "rec_00 に混入したノイズは、外部システムからの「接続応答」だった。" },
+      { hira: "もどる", hex: "233D29",   title: "最終コメント：丹頭 花地",           desc: "「全員が戻れる保証はないが、外から呼べる窓は1つだけ開けておいた」" }
+    ];
+
+    const STEP_STORAGE_KEY = "indexk_arg_steps_v1";
+
+    function getJstNow() {
+      const now = new Date();
+      const jst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+      return {
+        minutes: jst.getMinutes(),
+        timeStr: now.toLocaleTimeString("ja-JP", { timeZone: "Asia/Tokyo" })
+      };
+    }
+
+    function isSyncWindowOpen(minutes) {
+      return minutes >= 10 && minutes <= 25;
+    }
+
+    function loadUnlockedSteps() {
+      try {
+        const raw = localStorage.getItem(STEP_STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveUnlockedSteps(set) {
+      try {
+        localStorage.setItem(STEP_STORAGE_KEY, JSON.stringify([...set]));
+      } catch {}
+    }
+
+    const unlockedSteps = loadUnlockedSteps();
+
+    function updateMetaBar() {
+      const { minutes } = getJstNow();
+      const syncEl = document.getElementById("syncStatus");
+      const progEl = document.getElementById("stepProgress");
+      const isOpen = isSyncWindowOpen(minutes);
+      syncEl.textContent = isOpen
+        ? "SYNC WINDOW: OPEN (XX:10-25 JST)"
+        : "SYNC WINDOW: CLOSED (NEXT XX:10 JST)";
+      progEl.textContent = `STEP UNLOCKED: ${unlockedSteps.size} / ${MAIN_KEYWORDS.length}`;
+    }
+
     function escapeHtml(str) {
       return str
         .replace(/&/g, "&amp;")
@@ -192,8 +339,19 @@
         .toLowerCase();
     }
 
-    function renderHiddenHit(html) {
-      return `<div class="hidden-hit">${html}</div>`;
+    function renderHiddenHit(html, isDecoded = false) {
+      return `<div class="hidden-hit${isDecoded ? " decoded-hit" : ""}">${html}</div>`;
+    }
+
+    function decodeHexToHira(hex) {
+      if (!/^[0-9A-F]+$/.test(hex) || hex.length % 2 !== 0) return null;
+      let out = "";
+      for (let i = 0; i < hex.length; i += 2) {
+        const ch = HEX_TO_HIRA[hex.slice(i, i + 2)];
+        if (!ch) return null;
+        out += ch;
+      }
+      return out;
     }
 
     function checkSpecialQuery(norm) {
@@ -201,10 +359,15 @@
       const compact = upper.replace(/[-\s/:,]/g, "");
       const bareHex = compact.replace(/^YOU/, "");
 
+      // 1. 既存特殊コード（軸を保持）
       if (bareHex === "062E0F080C48") {
+        unlockedSteps.add(5);
+        saveUnlockedSteps(unlockedSteps);
+        updateMetaBar();
         return renderHiddenHit(
           `照合ログを受信しました（拡張仕様）。<br>` +
-          `<a href="ending.html">→ 最終記録を開く</a>`
+          `<a href="ending.html">→ 最終記録を開く</a>`,
+          true
         );
       }
       if (bareHex === "062E0F080C24") {
@@ -245,16 +408,61 @@
         );
       }
       if (norm === "you" || norm === "あなた") {
-        const nowStr = new Date().toLocaleTimeString("ja-JP", { timeZone: "Asia/Tokyo" });
+        const { timeStr } = getJstNow();
         return renderHiddenHit(
-          `一致する公開ページはありません。（参照時刻：${escapeHtml(nowStr)} JST）<br>` +
+          `一致する公開ページはありません。（参照時刻：${escapeHtml(timeStr)} JST）<br>` +
           `※更新を止めた下書きの入口は、ページ最下部の © 2026 に残っています。`
         );
       }
+
+      // 2. Step 1〜10（16進数入力で解除）
+      const mainHit = MAIN_KEYWORDS.find((item) => item.hex === bareHex);
+      if (mainHit) {
+        unlockedSteps.add(mainHit.step);
+        saveUnlockedSteps(unlockedSteps);
+        updateMetaBar();
+        const decoded = decodeHexToHira(bareHex);
+        return renderHiddenHit(
+          `[ENCODED MATCH / STEP ${String(mainHit.step).padStart(2, "0")}] ` +
+          `復号：<span class="code-chip">${escapeHtml(decoded || mainHit.hira)}</span><br>` +
+          `<strong>${escapeHtml(mainHit.title)}</strong><br>` +
+          `${escapeHtml(mainHit.desc)}<br>` +
+          `<a href="${escapeHtml(mainHit.href)}">→ 該当記録を開く</a>`,
+          true
+        );
+      }
+
+      // 3. サブワード（16進数入力で解除）
+      const subHexHit = ENCODED_SUB_KEYWORDS.find((item) => item.hex === bareHex);
+      if (subHexHit) {
+        const decoded = decodeHexToHira(bareHex);
+        return renderHiddenHit(
+          `[ENCODED SUB-RECORD] 復号：<span class="code-chip">${escapeHtml(decoded || subHexHit.hira)}</span><br>` +
+          `<strong>${escapeHtml(subHexHit.title)}</strong><br>` +
+          `${escapeHtml(subHexHit.desc)}`
+        , true);
+      }
+
+      // 4. ひらがなフィルター演出（MAIN & SUB のひらがなを平文で打った場合）
+      const plainCompact = norm.replace(/[\s\u3000]+/g, "");
+      const filteredMain = MAIN_KEYWORDS.find((item) => item.hira === plainCompact);
+      const filteredSub = ENCODED_SUB_KEYWORDS.find((item) => item.hira === plainCompact);
+      if (filteredMain || filteredSub) {
+        const tag = filteredMain
+          ? `STEP ${String(filteredMain.step).padStart(2, "0")} 対象`
+          : "SUB-RECORD 対象";
+        return renderHiddenHit(
+          `[FILTERED: ENCODED QUERY REQUIRED]（${escapeHtml(tag)}）<br>` +
+          `平文クエリは遮断されました。<strong>76文字変換仕様（01〜4C）</strong>で16進数へ変換して再検索してください。`
+        );
+      }
+
       return null;
     }
 
     function runSearch() {
+      updateMetaBar();
+
       const params = new URLSearchParams(window.location.search);
       const raw = (params.get("s") || "").trim();
       const input = document.getElementById("headerSearchInput");
@@ -272,23 +480,42 @@
       const norm = normalizeQuery(raw);
       const summary = `<p class="search-summary">「<strong>${escapeHtml(raw)}</strong>」の検索結果</p>`;
 
-      // 特殊コード・隠し照合（表面の検索窓一本化）
+      // 特殊コード・Step 1〜10・16進数フィルター照合
       const specialHtml = checkSpecialQuery(norm);
       if (specialHtml) {
         container.innerHTML = summary + specialHtml;
         return;
       }
 
-      // 通常ページ検索
+      // 通常ページ検索（PUBLIC_PAGES + NORMAL_KEYWORDS）
       const compactNorm = norm.replace(/[-\s]/g, "");
-      const hits = PUBLIC_PAGES.filter((page) => {
+      const pageHits = PUBLIC_PAGES.filter((page) => {
         const text = `${page.title} ${page.desc} ${page.tag}`.toLowerCase();
         if (text.includes(norm)) return true;
         return page.keywords.some((kw) => {
           const k = kw.toLowerCase();
           return norm.includes(k) || k.includes(norm) || k.replace(/[-\s]/g, "") === compactNorm;
         });
-      });
+      }).map((page) => ({
+        tag: page.tag,
+        title: page.title,
+        desc: page.desc,
+        href: page.href
+      }));
+
+      const extraHits = NORMAL_KEYWORDS.filter((item) =>
+        item.keys.some((k) => {
+          const kl = k.toLowerCase();
+          return norm === kl || compactNorm === kl.replace(/[-\s]/g, "");
+        })
+      ).map((item) => ({
+        tag: "Archive Note",
+        title: item.title,
+        desc: item.desc,
+        href: item.href
+      }));
+
+      const hits = [...pageHits, ...extraHits];
 
       if (hits.length === 0) {
         container.innerHTML =
@@ -297,20 +524,32 @@
         return;
       }
 
-      const cards = hits.map((page) => `
-        <a href="${escapeHtml(page.href)}" class="result-card">
+      const cards = hits.map((page) => {
+        const body = `
           <span class="tag">${escapeHtml(page.tag)}</span>
           <h3>${escapeHtml(page.title)}</h3>
           <p>${escapeHtml(page.desc)}</p>
-        </a>
-      `).join("");
+        `;
+        if (page.href) {
+          return `<a href="${escapeHtml(page.href)}" class="result-card">${body}</a>`;
+        }
+        return `<div class="result-card">${body}</div>`;
+      }).join("");
 
       container.innerHTML =
         `<p class="search-summary">「<strong>${escapeHtml(raw)}</strong>」の検索結果：${hits.length}件</p>` +
         `<div class="search-list">${cards}</div>`;
     }
 
+    document.getElementById("resetStepsBtn").addEventListener("click", () => {
+      unlockedSteps.clear();
+      saveUnlockedSteps(unlockedSteps);
+      updateMetaBar();
+      runSearch();
+    });
+
     runSearch();
+    setInterval(updateMetaBar, 15000);
   </script>
 </body>
 </html>
