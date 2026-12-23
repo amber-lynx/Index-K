@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
   <title>検索結果 | Index-K</title>
   <link rel="icon" href="images/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,39 +10,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
   <style>
-    .search-page-title {
-      margin: 0 0 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.25rem;
-      font-weight: 500;
+    .search-summary {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
     }
-    .search-page-body {
-      min-height: 180px;
-      font-size: 0.94rem;
+    .search-summary strong {
+      color: var(--text);
     }
-    .search-result-card {
+    .search-list {
+      display: grid;
+      gap: 14px;
+    }
+    .result-card {
       display: block;
-      padding: 16px;
+      padding: 16px 18px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--bg);
-      text-decoration: none;
+      background: var(--card);
       color: inherit;
-      margin-top: 12px;
-      transition: border-color 0.2s;
+      text-decoration: none;
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    .search-result-card:hover {
+    .result-card:hover {
       border-color: var(--accent);
+      background: var(--soft);
     }
-    .search-result-card h2 {
-      margin: 4px 0 6px;
-      font-size: 1rem;
+    .result-card h3 {
+      margin: 6px 0 4px;
+      font-size: 1.02rem;
     }
-    .search-result-card p {
+    .result-card p {
       margin: 0;
       font-size: 0.88rem;
       color: var(--muted);
+      line-height: 1.65;
+    }
+    .hidden-hit {
+      padding: 16px 18px;
+      border-left: 3px solid #8c5252;
+      border-radius: 4px;
+      background: #f5eeec;
+      color: #2e2424;
+      font-size: 0.9rem;
+      line-height: 1.85;
+    }
+    .hidden-hit a {
+      color: #6b2e2e;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: rgba(46, 41, 36, 0.08);
+    }
+    .empty-msg {
+      margin: 0;
+      padding: 20px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
     }
   </style>
 </head>
@@ -73,9 +104,9 @@
     </header>
 
     <section class="card">
-      <h1 id="searchTitle" class="search-page-title"></h1>
-      <div id="searchBody" class="search-page-body"></div>
-      <div style="margin-top: 28px;">
+      <h1 class="section-title" style="font-size: 1.2rem;">検索結果</h1>
+      <div id="searchBody"></div>
+      <div style="margin-top: 24px;">
         <a href="index.html" class="btn btn-outline">← トップページへ戻る</a>
       </div>
     </section>
@@ -92,13 +123,66 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const raw = (params.get("s") || "").trim();
-    const searchInput = document.getElementById("headerSearchInput");
-    const searchTitle = document.getElementById("searchTitle");
-    const searchBody = document.getElementById("searchBody");
+    const PUBLIC_PAGES = [
+      {
+        title: "CASE-01：個人VTuber 公式サイト制作",
+        tag: "Web Design",
+        href: "works/case-01.html",
+        desc: "2026/02 公開。プロフィール・スケジュール・グッズ案内をまとめた個人ポータル。",
+        keywords: ["case-01", "case01", "vtuber", "web", "サイト", "制作実績", "ポートフォリオ", "公式"]
+      },
+      {
+        title: "CASE-02：短編MV リリックデザイン",
+        tag: "Video / Motion",
+        href: "works/case-02.html",
+        desc: "2026/05 公開。楽曲の空気感に合わせたタイポグラフィ演出を担当。",
+        keywords: ["case-02", "case02", "mv", "リリック", "映像", "動画", "タイポグラフィ", "演出"]
+      },
+      {
+        title: "CASE-03：イベント特設ページ",
+        tag: "Web Design",
+        href: "works/case-03.html",
+        desc: "2026/08 公開。参加者向けタイムテーブルおよび告知サイトの制作。",
+        keywords: ["case-03", "case03", "イベント", "特設", "web", "告知", "タイムテーブル"]
+      },
+      {
+        title: "Profile（プロフィール）",
+        tag: "Page",
+        href: "profile.html",
+        desc: "倉谷 琴葉（K. Kuratani）の活動概要・制作環境について。",
+        keywords: ["profile", "プロフィール", "倉谷", "琴葉", "ことは", "kuratani", "kotoha", "index-k", "自己紹介"]
+      },
+      {
+        title: "Commission（ご依頼・料金案内）",
+        tag: "Page",
+        href: "commission.html",
+        desc: "Webサイト・映像・グラフィック制作のご依頼流れと受付状況。",
+        keywords: ["commission", "依頼", "料金", "見積", "制作", "受付", "残り1枠", "相談"]
+      },
+      {
+        title: "Contact（お問い合わせ）",
+        tag: "Page",
+        href: "contact.html",
+        desc: "制作のご相談・お問い合わせ窓口フォーム。",
+        keywords: ["contact", "連絡", "お問い合わせ", "フォーム", "窓口", "メール", "dm"]
+      },
+      {
+        title: "Privacy Policy（プライバシーポリシー）",
+        tag: "Page",
+        href: "privacy.html",
+        desc: "当サイトにおける情報の取り扱い方針について。",
+        keywords: ["privacy", "プライバシー", "規約", "方針", "個人情報"]
+      }
+    ];
 
-    searchInput.value = raw;
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function normalizeQuery(str) {
       return str
@@ -108,32 +192,125 @@
         .toLowerCase();
     }
 
-    const q = normalizeQuery(raw);
-
-    if (!raw) {
-      document.title = '"" の検索結果 | Index-K';
-      searchTitle.textContent = "検索キーワードが未入力です";
-      searchBody.textContent = "キーワードを入力し、再度検索してください。";
-    } else {
-      document.title = `「${raw}」の検索結果 | Index-K`;
-      searchTitle.textContent = `「${raw}」の検索結果`;
-
-      if (q === "you" || q === "あなた") {
-        searchBody.innerHTML = `<div class="note-alert">一致する公開ページはありません。<br>（※現在のアクセス時刻：${new Date().toLocaleTimeString("ja-JP")}）<br>※更新を止めた下書きの入口は、ページ最下部の © 2026 に残っています。</div>`;
-      } else if (q === "case-01") {
-        searchBody.innerHTML = `<a href="works/case-01.html" class="search-result-card"><span class="tag">Web Design</span><h2>CASE-01：個人VTuber 公式サイト制作</h2><p>2026/02 公開。プロフィール・スケジュール・グッズ案内をまとめた個人ポータル。</p></a>`;
-      } else if (q === "case-02") {
-        searchBody.innerHTML = `<a href="works/case-02.html" class="search-result-card"><span class="tag">Video / Motion</span><h2>CASE-02：短編MV リリックデザイン</h2><p>2026/05 公開。楽曲の空気感に合わせたタイポグラフィ演出を担当。</p></a>`;
-      } else if (q === "case-03") {
-        searchBody.innerHTML = `<a href="works/case-03.html" class="search-result-card"><span class="tag">Web Design</span><h2>CASE-03：イベント特設ページ</h2><p>2026/08 公開。参加者向けタイムテーブルおよび告知サイトの制作。</p></a>`;
-      } else if (q === "case-04") {
-        searchBody.innerHTML = `<div class="note-alert">CASE-04 は非公開案件のため、一般検索では表示されません。</div>`;
-      } else if (q === "観測者") {
-        searchBody.innerHTML = `<div class="note-alert"><strong>YOU-062E0F080C24</strong></div>`;
-      } else {
-        searchBody.textContent = `「${raw}」に一致する公開ページは見つかりませんでした。`;
-      }
+    function renderHiddenHit(html) {
+      return `<div class="hidden-hit">${html}</div>`;
     }
+
+    function checkSpecialQuery(norm) {
+      const upper = norm.toUpperCase();
+      const compact = upper.replace(/[-\s/:,]/g, "");
+      const bareHex = compact.replace(/^YOU/, "");
+
+      if (bareHex === "062E0F080C48") {
+        return renderHiddenHit(
+          `照合ログを受信しました（拡張仕様）。<br>` +
+          `<a href="ending.html">→ 最終記録を開く</a>`
+        );
+      }
+      if (bareHex === "062E0F080C24") {
+        return renderHiddenHit(
+          `旧仕様（46文字：01〜2E）の管理IDを検出しました。<br>` +
+          `現在の記録庫では、小文字・濁音を含む<strong>拡張仕様（76文字：01〜4C）</strong>に変換して再検索してください。<br>` +
+          `※拡張範囲（2F〜4C）の控えは毎時 10分〜25分 の同期窓で確認できます。`
+        );
+      }
+      if (bareHex === "62EF8C24" || bareHex === "62EF8C48") {
+        return renderHiddenHit(
+          `形式エラー：各文字を16進数<strong>2桁（0埋め）</strong>で連結してください。`
+        );
+      }
+      if (bareHex === "064615081236" || bareHex === "064615081272") {
+        return renderHiddenHit(
+          `形式エラー：10進数のままです。各番号を<strong>16進数</strong>に変換してください。`
+        );
+      }
+      if (bareHex === "062E0C") {
+        return renderHiddenHit(
+          `そのコードは外部メモ（<a href="notes/index.html">k. memo</a>）の下書きロック用です。`
+        );
+      }
+      if (bareHex === "151F042D264015") {
+        return renderHiddenHit(
+          `断片照合（LOG_A）：<br>――呼べば、向こう側の目録へ本登録されます。`
+        );
+      }
+      if (bareHex === "0A0A1A143529410739") {
+        return renderHiddenHit(
+          `断片照合（LOG_B）：<br>――最終記録から閉鎖手続きへ進めます。ただし、本当に終わる保証はありません。`
+        );
+      }
+      if (compact === "CASE04" || compact === "#04") {
+        return renderHiddenHit(
+          `CASE-04 は非公開案件のため、一般検索では表示されません。`
+        );
+      }
+      if (norm === "you" || norm === "あなた") {
+        const nowStr = new Date().toLocaleTimeString("ja-JP", { timeZone: "Asia/Tokyo" });
+        return renderHiddenHit(
+          `一致する公開ページはありません。（参照時刻：${escapeHtml(nowStr)} JST）<br>` +
+          `※更新を止めた下書きの入口は、ページ最下部の © 2026 に残っています。`
+        );
+      }
+      return null;
+    }
+
+    function runSearch() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get("s") || "").trim();
+      const input = document.getElementById("headerSearchInput");
+      const container = document.getElementById("searchBody");
+
+      input.value = raw;
+
+      if (!raw) {
+        document.title = '"" の検索結果 | Index-K';
+        container.innerHTML = `<p class="empty-msg">検索キーワードが未入力です。上部の検索窓にキーワードを入力してください。</p>`;
+        return;
+      }
+
+      document.title = `「${raw}」の検索結果 | Index-K`;
+      const norm = normalizeQuery(raw);
+      const summary = `<p class="search-summary">「<strong>${escapeHtml(raw)}</strong>」の検索結果</p>`;
+
+      // 特殊コード・隠し照合（表面の検索窓一本化）
+      const specialHtml = checkSpecialQuery(norm);
+      if (specialHtml) {
+        container.innerHTML = summary + specialHtml;
+        return;
+      }
+
+      // 通常ページ検索
+      const compactNorm = norm.replace(/[-\s]/g, "");
+      const hits = PUBLIC_PAGES.filter((page) => {
+        const text = `${page.title} ${page.desc} ${page.tag}`.toLowerCase();
+        if (text.includes(norm)) return true;
+        return page.keywords.some((kw) => {
+          const k = kw.toLowerCase();
+          return norm.includes(k) || k.includes(norm) || k.replace(/[-\s]/g, "") === compactNorm;
+        });
+      });
+
+      if (hits.length === 0) {
+        container.innerHTML =
+          summary +
+          `<p class="empty-msg">「${escapeHtml(raw)}」に一致する公開ページは見つかりませんでした。<br>別のキーワードをお試しください。</p>`;
+        return;
+      }
+
+      const cards = hits.map((page) => `
+        <a href="${escapeHtml(page.href)}" class="result-card">
+          <span class="tag">${escapeHtml(page.tag)}</span>
+          <h3>${escapeHtml(page.title)}</h3>
+          <p>${escapeHtml(page.desc)}</p>
+        </a>
+      `).join("");
+
+      container.innerHTML =
+        `<p class="search-summary">「<strong>${escapeHtml(raw)}</strong>」の検索結果：${hits.length}件</p>` +
+        `<div class="search-list">${cards}</div>`;
+    }
+
+    runSearch();
   </script>
 </body>
 </html>
